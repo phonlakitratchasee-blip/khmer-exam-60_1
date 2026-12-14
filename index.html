@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบทดสอบวิชาการ: ภาษาเขมรเบื้องต้น 60 ข้อ (ระดับอุดมศึกษา)</title>
+
+  <!-- Google Fonts: Sarabun (Thai), Noto Sans Khmer (Khmer), JetBrains Mono (IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Noto Sans Khmer', 'sans-serif'],
+            khmer: ['Noto Sans Khmer', 'Sarabun', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            angkor: {
+              50: '#f3f7f6',
+              100: '#dfece9',
+              200: '#bfd9d3',
+              300: '#94beb6',
+              400: '#679e95',
+              500: '#4a837a',
+              600: '#396861',
+              700: '#2f544f',
+              800: '#284541',
+              900: '#233a37',
+              950: '#10201e',
+            },
+            gold: {
+              50: '#fbf8f1',
+              100: '#f5eedc',
+              200: '#ead9b5',
+              300: '#ddc087',
+              400: '#cfa258',
+              500: '#c38b3b',
+              600: '#ab712e',
+              700: '#8d5728',
+              800: '#744726',
+              900: '#5f3b22',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', 'Noto Sans Khmer', sans-serif;
+      background-color: #f6f7f5;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* การแสดงผลอักษรเขมร พยัญชนะเชิง และเครื่องหมายกำกับเสียงให้คมชัดไม่ซ้อนทับ */
+    .khmer-text {
+      font-family: 'Noto Sans Khmer', 'Sarabun', sans-serif;
+      font-size: 1.18em;
+      line-height: 2.05;
+      letter-spacing: 0.015em;
+      display: inline-block;
+      padding: 0 2px;
+      vertical-align: baseline;
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    /* สัทอักษรระบบ Huffman / IPA */
+    .ipa-text {
+      font-family: 'JetBrains Mono', 'Sarabun', monospace;
+      font-size: 0.94em;
+      background-color: #f1f5f9;
+      color: #0f766e;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      font-weight: 500;
+    }
+
+    .option-card {
+      transition: all 0.16s ease-in-out;
+    }
+
+    .option-card:hover:not(.locked) {
+      transform: translateY(-1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Academic Banner -->
+  <header class="bg-angkor-900 text-white border-b-4 border-gold-500 shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-angkor-800 border border-gold-400/50 flex items-center justify-center text-gold-300 font-khmer text-xl font-bold shadow-inner">
+          ខ្មែរ
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-snug text-white">
+            คลังข้อสอบวิชาการ: ภาษาเขมรเบื้องต้น (60 ข้อ)
+          </h1>
+          <p class="text-xs text-angkor-200">
+            ระดับอุดมศึกษา • บทที่ 1 (5 ข้อ) • บทที่ 2 (40 ข้อ) • บทที่ 3 (15 ข้อ)
+          </p>
+        </div>
+      </div>
+
+      <!-- Status Pill (Visible during exam) -->
+      <div id="headerExamStatus" class="hidden items-center gap-2 sm:gap-3">
+        <span id="headerUserName" class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-angkor-800 text-angkor-100 border border-angkor-700">
+          ผู้สอบ: -
+        </span>
+        <span id="headerModeBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-200 border border-gold-400/40">
+          โหมดฝึกฝน
+        </span>
+        <button
+          type="button"
+          onclick="openNavigatorModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer"
+        >
+          <span>ผังข้อสอบ</span>
+          <span id="headerProgressCount" class="bg-gold-500 text-angkor-950 px-1.5 py-0.5 rounded font-bold">0/60</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Progress Bar (Visible during exam) -->
+    <div id="topProgressBarContainer" class="hidden w-full bg-angkor-950 h-1.5">
+      <div id="topProgressBar" class="bg-gradient-to-r from-gold-400 to-emerald-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: START / CONFIGURATION SCREEN                                -->
+    <!-- ===================================================================== -->
+    <section id="startScreen" class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Hero Banner inside card -->
+        <div class="bg-gradient-to-br from-angkor-900 via-angkor-800 to-angkor-900 px-6 py-8 sm:px-10 text-white relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-200 text-xs font-semibold mb-3">
+              <span>แบบทดสอบปรนัย 5 ตัวเลือก (ก–จ)</span>
+              <span>•</span>
+              <span id="loadedCountBadge">ครบชุด 60 ข้อ</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold leading-tight mb-2">
+              แบบทดสอบวัดผลสัมฤทธิ์รายวิชาภาษาเขมรเบื้องต้น
+            </h2>
+            <p class="text-angkor-100 text-sm sm:text-base leading-relaxed">
+              ครอบคลุมเนื้อหาความรู้ความจำ (30%) การถอดสัทอักษรระบบ Huffman/อักขรวิธี (40%) และการวิเคราะห์เปรียบเทียบชุดคำ (30%) ตามเอกสารประกอบการสอนทั้ง 3 บทเรียน
+            </p>
+          </div>
+          <div class="hidden sm:block absolute -right-6 -bottom-8 text-white/5 font-khmer text-9xl font-bold select-none pointer-events-none">
+            ភាសាខ្មែរ
+          </div>
+        </div>
+
+        <!-- Syllabus Overview Cards -->
+        <div class="px-6 pt-6 sm:px-10">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">โครงสร้างสัดส่วนข้อสอบตามบทเรียน (รวม 60 ข้อ)</h3>
+          <div id="chapterSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Form Controls -->
+        <form id="startForm" onsubmit="startExam(event)" class="p-6 sm:p-10 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="examineeName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                ชื่อ-นามสกุล ผู้ทำข้อสอบ <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="examineeName"
+                required
+                placeholder="เช่น นายพลกฤต ราชสีห์"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-angkor-600 focus:ring-2 focus:ring-angkor-600/20 outline-none text-slate-800 transition"
+              />
+            </div>
+            <div>
+              <label for="examineeGroup" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                รหัสนักศึกษา / หมู่เรียน (ถ้ามี)
+              </label>
+              <input
+                type="text"
+                id="examineeGroup"
+                placeholder="เช่น 67112233 / หมู่เรียน 01"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-angkor-600 focus:ring-2 focus:ring-angkor-600/20 outline-none text-slate-800 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Chapter Scope Selection -->
+          <div>
+            <label for="chapterFilter" class="block text-sm font-semibold text-slate-700 mb-2">
+              เลือกขอบเขตข้อสอบที่ต้องการทำ
+            </label>
+            <select
+              id="chapterFilter"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-angkor-600 focus:ring-2 focus:ring-angkor-600/20 outline-none text-slate-800 transition"
+            >
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Mode Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              เลือกรูปแบบการทำข้อสอบ
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Practice Mode -->
+              <label class="cursor-pointer relative">
+                <input type="radio" name="examMode" value="practice" checked class="peer sr-only" />
+                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-angkor-600 peer-checked:bg-angkor-50/60 hover:border-slate-300 transition h-full">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-angkor-900 text-base">โหมดฝึกฝน (Practice Mode)</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">แนะนำ</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    เลือกตอบทีละข้อแล้ว<strong>แสดงเฉลยพร้อมคำอธิบายทางวิชาการทันที</strong> เหมาะสำหรับทบทวนความรู้และทำความเข้าใจหลักภาษา
+                  </p>
+                </div>
+              </label>
+
+              <!-- Exam Mode -->
+              <label class="cursor-pointer relative">
+                <input type="radio" name="examMode" value="exam" class="peer sr-only" />
+                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-gold-600 peer-checked:bg-gold-50/60 hover:border-slate-300 transition h-full">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-slate-900 text-base">โหมดสอบจริง (Exam Mode)</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">จับเวลาสอบ</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    ทำข้อสอบต่อเนื่องจนครบทุกข้อ สามารถย้อนกลับแก้ไขคำตอบได้ แล้ว<strong>กดส่งข้อสอบเพื่อตรวจคะแนน</strong>และอ่านเฉลยพร้อมกัน
+                  </p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-angkor-800 hover:bg-angkor-900 text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>เริ่มทำข้อสอบ</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: ACTIVE EXAM WORKSPACE                                       -->
+    <!-- ===================================================================== -->
+    <section id="examScreen" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left / Main Question Column (8 cols on lg) -->
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Question Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+            <!-- Top Meta Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-angkor-900 text-white font-bold text-sm">
+                  ข้อที่ 1 / 60
+                </span>
+                <span id="questionChapterBadge" class="px-2.5 py-1 rounded-lg bg-angkor-50 text-angkor-800 border border-angkor-200 text-xs font-semibold">
+                  บทที่ 1
+                </span>
+              </div>
+              <span id="questionBloomBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                ความรู้ความจำ
+              </span>
+            </div>
+
+            <!-- Question Stem -->
+            <div id="questionStem" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+              <!-- Question text rendered here -->
+            </div>
+
+            <!-- 5 Options (ก, ข, ค, ง, จ) -->
+            <div id="optionsContainer" class="space-y-3">
+              <!-- Options rendered here -->
+            </div>
+
+            <!-- Immediate Explanation Box (Practice Mode) -->
+            <div id="practiceFeedbackBox" class="hidden mt-6 rounded-xl border p-5 transition-all">
+              <div class="flex items-center gap-2 font-bold text-base mb-2" id="practiceFeedbackHeader">
+                <!-- Status title -->
+              </div>
+              <div id="practiceFeedbackText" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                <!-- Detailed explanation -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <button
+              type="button"
+              id="prevBtn"
+              onclick="navigateQuestion(-1)"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>ข้อก่อนหน้า</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="nextBtn"
+                onclick="navigateQuestion(1)"
+                class="px-5 py-2.5 rounded-xl bg-angkor-800 hover:bg-angkor-900 text-white font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <span>ข้อถัดไป</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                id="submitExamBtn"
+                onclick="requestSubmitExam()"
+                class="px-5 py-2.5 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-bold text-sm shadow-sm flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>ส่งข้อสอบ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Question Navigator (4 cols on lg) -->
+        <aside class="hidden lg:block lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-20">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-800 text-sm">แผนผังข้อสอบ (คลิกเพื่อข้ามข้อ)</h3>
+            <span id="sidebarTimer" class="text-xs font-mono font-semibold text-angkor-700 bg-angkor-50 px-2.5 py-1 rounded-md border border-angkor-200">
+              00:00
+            </span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-3 text-xs text-slate-600 pb-3 mb-3 border-b border-slate-100">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>ยังไม่ตอบ</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-angkor-700 inline-block"></span>ตอบแล้ว</span>
+            <span id="legendPracticeCorrect" class="hidden items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span>ถูก</span>
+            <span id="legendPracticeWrong" class="hidden items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span>ผิด</span>
+          </div>
+
+          <div id="sidebarNavigatorGrid" class="max-h-[62vh] overflow-y-auto pr-1 space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 3: RESULTS & DETAILED REVIEW SCREEN                            -->
+    <!-- ===================================================================== -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <!-- Summary Score Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break-inside">
+        <div class="bg-gradient-to-r from-angkor-900 to-angkor-800 px-6 py-6 sm:px-8 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-gold-300 font-bold mb-1">รายงานผลการทดสอบวิชาการ</p>
+            <h2 id="resultStudentName" class="text-xl sm:text-2xl font-bold">ชื่อผู้ทำข้อสอบ</h2>
+            <p id="resultMetaInfo" class="text-xs sm:text-sm text-angkor-200 mt-1">รายละเอียดการสอบ</p>
+          </div>
+          <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3">
+            <div class="text-right">
+              <div class="text-xs text-angkor-200">คะแนนรวม</div>
+              <div id="resultTotalScore" class="text-2xl sm:text-3xl font-extrabold text-gold-300">0 / 60</div>
+            </div>
+            <div class="h-10 w-px bg-white/20"></div>
+            <div>
+              <div class="text-xs text-angkor-200">ร้อยละ</div>
+              <div id="resultPercentage" class="text-2xl sm:text-3xl font-extrabold text-white">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Performance Banner & Chapter Breakdown -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div id="resultEvaluationBanner" class="p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 mb-3">สรุปผลคะแนนแยกตามบทเรียน</h3>
+            <div id="chapterScoreBreakdown" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 no-print">
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="restartExam()"
+                class="px-4 py-2.5 rounded-xl bg-angkor-800 hover:bg-angkor-900 text-white font-semibold text-sm transition cursor-pointer"
+              >
+                ทำข้อสอบใหม่อีกครั้ง
+              </button>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+              >
+                พิมพ์ / บันทึกผลสอบ (PDF)
+              </button>
+            </div>
+            <div class="text-xs text-slate-500">
+              ใช้เวลาทำข้อสอบทั้งสิ้น: <span id="resultTimeSpent" class="font-semibold text-slate-700">00:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Review Section -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">ทบทวนข้อสอบและคำอธิบายเฉลยทางวิชาการ</h3>
+            <p class="text-xs sm:text-sm text-slate-500">ตรวจสอบคำตอบที่เลือก เปรียบเทียบกับเฉลยที่ถูกต้องพร้อมเหตุผลประกอบ</p>
+          </div>
+
+          <!-- Review Filter Controls -->
+          <div class="flex flex-wrap gap-2 no-print" id="reviewFilterButtons">
+            <button type="button" onclick="setReviewFilter('all')" data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-angkor-800 text-white cursor-pointer">
+              ทั้งหมด
+            </button>
+            <button type="button" onclick="setReviewFilter('wrong')" data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              เฉพาะข้อที่ตอบผิด
+            </button>
+            <button type="button" onclick="setReviewFilter('correct')" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              เฉพาะข้อที่ตอบถูก
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-6">
+          <!-- Review cards rendered here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Navigator Modal -->
+  <div id="navigatorModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+        <h3 class="font-bold text-slate-900">ผังข้อสอบทั้งหมด (60 ข้อ)</h3>
+        <button type="button" onclick="closeNavigatorModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalNavigatorGrid" class="overflow-y-auto flex-1 pr-1 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="pt-4 mt-3 border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="closeNavigatorModal()" class="px-4 py-2 rounded-xl bg-angkor-800 text-white text-sm font-semibold cursor-pointer">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="confirmSubmitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">ยืนยันการส่งข้อสอบ</h3>
+      <p id="confirmSubmitMessage" class="text-sm text-slate-600 leading-relaxed mb-6">
+        คุณต้องการส่งข้อสอบเพื่อตรวจคะแนนใช่หรือไม่?
+      </p>
+      <div class="flex justify-end gap-2.5">
+        <button
+          type="button"
+          onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm cursor-pointer"
+        >
+          กลับไปทำต่อ
+        </button>
+        <button
+          type="button"
+          onclick="confirmAndGradeExam()"
+          class="px-5 py-2 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-bold text-sm cursor-pointer"
+        >
+          ยืนยันส่งข้อสอบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-6xl mx-auto px-4">
+      ระบบข้อสอบออนไลน์รายวิชาภาษาเขมรเบื้องต้น (60 ข้อ) • พัฒนาเพื่อการศึกษาและการทบทวนบทเรียนระดับอุดมศึกษา
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: EXAM DATA (60 QUESTIONS) & APPLICATION ENGINE               -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * คลังข้อมูลข้อสอบวิชาการครบชุด 60 ข้อ
+     * - บทที่ 1 ความรู้เบื้องต้นเกี่ยวกับภาษาเขมร (ข้อที่ 1–5 : 5 ข้อ)
+     * - บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร (ข้อที่ 6–45 : 40 ข้อ)
+     * - บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา (ข้อที่ 46–60 : 15 ข้อ)
+     */
+    const examQuestions = [
+  {
+    "id": 1,
+    "chapter": 1,
+    "chapterTitle": "บทที่ 1 ความรู้เบื้องต้นเกี่ยวกับภาษาเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "ข้อใดกล่าวถึงตระกูลภาษา ลักษณะทางไวยากรณ์ และข้อถกเถียงทางภาษาศาสตร์ของภาษาเขมรได้ถูกต้องตามเอกสารประกอบการสอน",
+    "options": {
+      "ก": "จัดอยู่ในตระกูลภาษาไท-กะได มีการผันคำกริยาตามกาลเวลา แต่ไม่มีระบบเสียงวรรณยุกต์",
+      "ข": "จัดอยู่ในตระกูลภาษาออสโตรเอเชียติก (มอญ-เขมร) มีโครงสร้างประโยคแบบภาษาคำโดดและไม่มีวรรณยุกต์ แต่มีลักษณะภาษาคำติดต่อปะปนจากการสร้างคำแผลง",
+      "ค": "จัดอยู่ในตระกูลภาษาออสโตรนีเซียน ใช้พูดเฉพาะในกัมพูชาและภาคเหนือของไทย โดยมีระบบเสียงวรรณยุกต์ 5 เสียง",
+      "ง": "จัดอยู่ในตระกูลภาษาจีน-ทิเบต มีโครงสร้างประโยคเรียงลำดับเป็น ประธาน + กรรม + กริยา และวางคำขยายหน้าคำหลัก",
+      "จ": "จัดอยู่ในตระกูลภาษาออสโตรเอเชียติก (มอญ-เขมร) เป็นภาษาคำติดต่อโดยสมบูรณ์ที่ต้องเติมวิภัตติปัจจัยท้ายคำนามทุกคำ"
+    },
+    "answer": "ข",
+    "explanation": "ตามเอกสารประกอบการสอน บทที่ 1 (อ้างอิง อุบล เทศทอง, 2558; พลอย แสงลอย, 2558; กาญจนา นาคสกุล, 2524 และ สงบ บุญคล้อย, 2540) ภาษาเขมรจัดอยู่ในตระกูลภาษาออสโตรเอเชียติก (Austroasiatic) หรือมอญ-เขมร (Mon-Khmer) มีโครงสร้างพื้นฐานเป็นภาษาคำโดด (ประโยคเรียง ประธาน+กริยา+กรรม ส่วนขยายอยู่หลังคำหลัก ไม่มีการผันคำตามไวยากรณ์ และไม่มีระบบเสียงวรรณยุกต์) ทว่ามีวิธีการสร้างคำด้วยการแผลงคำ (เติมอุปสรรคเทียมและลงอาคม) ทำให้เกิดลักษณะคล้ายภาษาคำติดต่อปะปนอยู่จนนักภาษาศาสตร์วิพากษ์วิจารณ์กัน ตัวเลือกอื่นระบุตระกูลภาษาและลักษณะทางไวยากรณ์ไม่ถูกต้อง"
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "chapterTitle": "บทที่ 1 ความรู้เบื้องต้นเกี่ยวกับภาษาเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "ตัวอักษรเขมรมีวิวัฒนาการดัดแปลงมาจากอักษรต้นแบบใด และรูปแบบอักษรเขมรที่ใช้ในปัจจุบัน 3 ชนิด มีลักษณะและความสัมพันธ์กันอย่างไร",
+    "options": {
+      "ก": "ดัดแปลงจากอักษรเทวนาครี มี 3 ชนิด คือ อักษรปัลลวะ อักษรขอม และอักษรโฌ โดยอักษรขอมเป็นรูปแบบย่อยของอักษรปัลลวะ",
+      "ข": "ดัดแปลงจากอักษรปัลลวะของอินเดียฝ่ายใต้ มี 3 ชนิด คือ อักษรมูล อักษรเชรียง และอักษรโฌ โดยตำราส่วนใหญ่ถือว่าอักษรโฌเป็นรูปแบบย่อยของอักษรเชรียง",
+      "ค": "ดัดแปลงจากอักษรมอญโบราณ มี 3 ชนิด คือ อักษรมูล อักษรเชรียง และอักษรโฌ โดยอักษรมูลใช้เขียนสื่อสารทั่วไปในชีวิตประจำวัน",
+      "ง": "ดัดแปลงจากอักษรคฤนถ์ของศรีลังกา มี 3 ชนิด คือ อักษรบรรจง อักษรเอน และอักษรยืน โดยอักษรเอนใช้จารึกคัมภีร์พระธรรมเท่านั้น",
+      "จ": "ดัดแปลงจากอักษรปัลลวะในสมัยรัตนโกสินทร์ มี 3 ชนิด คือ อักษรมูล อักษรขอมไทย และอักษรโฌ โดยอักษรมูลเป็นอักษรตัวตั้งตรง"
+    },
+    "answer": "ข",
+    "explanation": "ตามเอกสารประกอบการสอน บทที่ 1 หน้า 5 ตัวอักษรเขมรดัดแปลงมาจากอักษรปัลลวะซึ่งเป็นอักษรอินเดียฝ่ายใต้ที่เผยแพร่เข้ามาในเอเชียอาคเนย์ราว พ.ศ. 1100 และเริ่มประดิษฐ์อักษรเขมรขึ้นในสมัยพระนคร ปัจจุบันมี 3 รูปแบบ ได้แก่ 1) อักษรมูล (អក្សរមូល - ขอมบรรจง ใช้เน้นข้อความ หัวเรื่อง ป้ายชื่อสถานที่) 2) อักษรเชรียง (អក្សរជ្រៀង - อักษรเอน ใช้เขียนเอกสารเพื่อความประณีต) และ 3) อักษรโฌ (អក្សរឈរ - อักษรยืน มีรูปแบบเหมือนอักษรเชรียงแต่ตั้งตรง ตำราส่วนใหญ่ถือเป็นรูปแบบย่อยของอักษรเชรียงและใช้เป็นมาตรฐานในปัจจุบัน)"
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "chapterTitle": "บทที่ 1 ความรู้เบื้องต้นเกี่ยวกับภาษาเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "ข้อใดจำแนกกระบวนการแผลงคำในภาษาเขมรระหว่าง 'การเติมอุปสรรคเทียม (Prefix)' กับ 'การลงอาคม (Infix)' รวมถึงระบุที่มาของคำยืมได้ถูกต้อง",
+    "options": {
+      "ก": "បង -> ច្បង และ វែង -> ទ្រវែង เป็นการเติมอุปสรรคเทียม; ส่วน កើយ -> ខ្នើយ และ ឆាន់ -> ចង្ហាន់ เป็นการลงอาคม; คำว่า ហាង ยืมจากจีน และ ប៉ោម ยืมจากฝรั่งเศส",
+      "ข": "បង -> ច្បង และ កើយ -> ខ្នើយ เป็นการเติมอุปสรรคเทียม; ส่วน វែង -> ទ្រវែង และ ឆាន់ -> ចង្ហាន់ เป็นการลงอาคม; คำว่า ដុង ยืมจากไทย และ ភូត ยืมจากเวียดนาม",
+      "ค": "កើយ -> ខ្នើយ และ ឆាន់ -> ចង្ហាន់ เป็นการเติมอุปสรรคเทียม; ส่วน បង -> ច្បង และ វែង -> ទ្រវែង เป็นการลงอาคม; คำว่า ហាង ยืมจากเวียดนาม และ ប៉ោម ยืมจากจีน",
+      "ง": "បង -> ច្បង เป็นการลงอาคม; ส่วน ឆាន់ -> ចង្ហាន់ เป็นการเติมอุปสรรคเทียม; คำว่า ភូត ยืมจากฝรั่งเศส และ ដុង ยืมจากจีน",
+      "จ": "ทั้ง បង -> ច្បង, វែង -> ទ្រវែង, កើយ -> ខ្នើយ และ ឆាន់ -> ចង្ហាន់ ล้วนเป็นคำยืมจากภาษาสันสกฤตทั้งหมด"
+    },
+    "answer": "ก",
+    "explanation": "ตามเอกสารประกอบการสอน หน้า 4 การแผลงคำด้วยการเติมหน่วยเสียงหน้าศัพท์ (Prefix) หรืออุปสรรคเทียม ได้แก่ បង (พี่) -> ច្បង (พี่คนโต) และ វែង (ยาว) -> ទ្រវែង (ยาวรี) ส่วนการเติมหน่วยเสียงกลางศัพท์ (Infix) หรือการลงอาคม ได้แก่ កើយ (พิง, อิง) -> ខ្នើយ (หมอน) และ ឆាន់ (ฉัน) -> ចង្ហាន់ (จังหัน) สำหรับคำยืมจากต่างประเทศ: ហាង (ร้าน) มาจากจีน, ដុង (สกุลเงินด็อง) มาจากเวียดนาม, ភូត (โกหก) มาจากไทย และ ប៉ោម (แอปเปิ้ล) มาจากฝรั่งเศส ตัวเลือกอื่นสลับประเภทการแผลงคำและภาษาต้นทางของคำยืม"
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "chapterTitle": "บทที่ 1 ความรู้เบื้องต้นเกี่ยวกับภาษาเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "เมื่อวิเคราะห์ความสัมพันธ์ระหว่างภาษาเขมรกับภาษาไทยในมิติประวัติศาสตร์ อักษรศาสตร์ และวรรณคดีตามเอกสารประกอบการสอน ข้อใดกล่าวถูกต้องที่สุด",
+    "options": {
+      "ก": "ภาษาไทยและภาษาเขมรอยู่ในตระกูลภาษาเดียวกัน จึงมีพัฒนาการร่วมกันและมีคำยืมในวรรณคดีสุโขทัย เช่น ไตรภูมิกถา",
+      "ข": "แม้ภาษาไทยและเขมรจะอยู่คนละตระกูลภาษา แต่ใกล้เคียงกันมากเพราะ 'การยืม' โดยพ่อขุนรามคำแหงทรงนำอักษรขอมโบราณเป็นต้นแบบหลักในการประดิษฐ์ลายสือไทย และหนังสือจินดามณีเรียกภาษาเขมรว่า 'กำพุชพากย์'",
+      "ค": "ภาษาเขมรยืมคำบาลีมาใช้ตั้งแต่เริ่มก่อตั้งอาณาจักรเพื่อสรรเสริญเทพเจ้า ส่วนภาษาสันสกฤตเพิ่งเข้ามาพร้อมพุทธศาสนาเถรวาทในพุทธศตวรรษที่ 21",
+      "ง": "ในสมัยรัตนโกสินทร์เกิดฉันทลักษณ์ 'บทพากย์' ในรัชกาลพระองค์ด้วง ซึ่งไม่เกี่ยวข้องกับกลอนสุภาพหรือเพลงยาวของไทยแต่อย่างใด",
+      "จ": "จากการศึกษาของ ทองสืบ ศุภมาร์ค คำเขมรในภาษาไทยปรากฏเฉพาะในคำราชาศัพท์เท่านั้น ไม่ปรากฏในคำสามัญทั่วไปหรือศิลาจารึกสุโขทัย"
+    },
+    "answer": "ข",
+    "explanation": "กาญจนา นาคสกุล (2516: 82) ชี้ว่าภาษาไทย (ตระกูลไท) และภาษาเขมร (ตระกูลมอญ-เขมร) อยู่คนละตระกูลภาษาแต่ใกล้เคียงกันมากด้วยสาเหตุประการเดียวคือ 'การยืม (Borrowing)' จุไรรัตน์ ลักษณะศิริ (2555) ตั้งข้อสังเกตว่าพ่อขุนรามคำแหงทรงนำอักษรขอมโบราณเป็นต้นแบบหลักในการประดิษฐ์ลายสือไทย และหนังสือจินดามณีสมัยสมเด็จพระนารายณ์มหาราชกล่าวถึง 'กำพุชพากย์' ว่าเป็นภาษาสำคัญที่กวีต้องศึกษา ตัวเลือก ก ผิดตระกูลภาษา ตัวเลือก ค สลับช่วงเวลาของสันสกฤตกับบาลี ตัวเลือก ง ผิดเพราะบทพากย์สัมพันธ์กับกลอนสุภาพ กลอนกลบท และเพลงยาว และตัวเลือก จ ผิดเพราะทองสืบ ศุภมาร์ค จำแนกไว้ 3 ประเด็น (ศิลาจารึกสุโขทัย ราชาศัพท์ และคำสามัญทั่วไป เช่น จรด ปรับ เดิน)"
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "chapterTitle": "บทที่ 1 ความรู้เบื้องต้นเกี่ยวกับภาษาเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "จากงานวิจัยด้านราชาศัพท์และวรรณคดีเปรียบเทียบในบทที่ 1 ข้อใดสรุปผลการศึกษาของ กังวล คัชชิมา (2553) และ ยรรยงค์ สิกขะฤทธิ์ (2560) ได้ถูกต้อง",
+    "options": {
+      "ก": "ราชาศัพท์ไทยและเขมรมีคำศัพท์ตรงกันถึงร้อยละ 90 แต่วิธีการสร้างศัพท์แตกต่างกันโดยสิ้นเชิง",
+      "ข": "ราชาศัพท์เขมรโบราณใช้หน่วยคำ 'วฺระ' และ 'สฺตจ' นำหน้าคำเหมือนราชาศัพท์ไทย และแม้คำศัพท์ที่ตรงกันระหว่างไทย-เขมรจะมีเพียงประมาณร้อยละ 10 แต่อิทธิพลสำคัญที่สุดคือ 'ด้านการสร้างราชาศัพท์' ที่คล้ายคลึงกัน",
+      "ค": "คำเขมรในศิลาจารึกสุโขทัย เช่น 'โอยทาน' และ 'บังคม' ถูกสงวนไว้ใช้กับพระมหากษัตริย์เท่านั้นตั้งแต่สมัยสุโขทัย",
+      "ง": "ในวรรณคดีสมัยอยุธยาตอนปลาย กาพย์เห่เรือปรากฏคำเขมรมากที่สุด (178 คำ) และส่วนใหญ่ใช้เพื่อเล่นฉันทลักษณ์มากกว่าสร้างภาพพจน์",
+      "จ": "ในสมัยอยุธยาตอนต้น กวีนำคำแผลงภาษาเขมรมาใช้เฉพาะในงานแปลคัมภีร์ศาสนา ไม่มีการนำมาเล่นเสียงสัมผัสในฉันทลักษณ์"
+    },
+    "answer": "ข",
+    "explanation": "กังวล คัชชิมา (2553: 61) พบการใช้ราชาศัพท์ในเขมรโบราณ เช่น หน่วยคำ 'วฺระ' (วฺระเจา, วฺระอาชญา) และ 'สฺตจ' (สฺตจเทา) สอดคล้องกับไทย และ ยรรยงค์ สิกขะฤทธิ์ (2560: 69) พบว่าราชาศัพท์ไทย-เขมรมีคำตรงกันประมาณร้อยละ 10 แต่อิทธิพลสำคัญคือ 'อิทธิพลด้านการสร้างราชาศัพท์' ที่มีวิธีการสร้างศัพท์ตรงกัน ตัวเลือก ก สลับตัวเลขกับข้อสรุป ตัวเลือก ค ผิดเพราะ 'โอยทาน' และ 'บังคม' ในจารึกสุโขทัยใช้กับสามัญชน ตัวเลือก ง ผิดเพราะนิราศธารโศกมีคำเขมรมากที่สุด (178 คำ) และเน้นภาพพจน์มากกว่าฉันทลักษณ์ และตัวเลือก จ ผิดเพราะสุวีณา ไชยพัฒน์ พบการใช้คำแผลงเล่นเสียงสัมผัสและเล่นคำในฉันทลักษณ์"
+  },
+  {
+    "id": 6,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "พยัญชนะเขมรตัวเต็มมีทั้งหมดกี่รูป และจำแนกตามพื้นเสียงสระได้เป็นกี่กลุ่ม อะไรบ้าง",
+    "options": {
+      "ก": "มี 33 รูป แบ่งเป็นกลุ่มเสียงไม่ก้อง (อโฆษะ) พื้นเสียง /qaa/ จำนวน 15 รูป และกลุ่มเสียงก้อง (โฆษะ) พื้นเสียง /qɔɔ/ จำนวน 18 รูป",
+      "ข": "มี 33 รูป แบ่งเป็นกลุ่มเสียงไม่ก้อง (อโฆษะ) พื้นเสียง /qɔɔ/ จำนวน 18 รูป และกลุ่มเสียงก้อง (โฆษะ) พื้นเสียง /qaa/ จำนวน 15 รูป",
+      "ค": "มี 35 รูป แบ่งเป็นกลุ่มเสียงอโฆษะ 17 รูป และกลุ่มเสียงโฆษะ 18 รูป ตามอักขรวิธีสันสกฤต",
+      "ง": "มี 33 รูป แบ่งเป็นอักษรสูง 11 รูป อักษรกลาง 9 รูป และอักษรต่ำ 13 รูป ตามระบบเสียงวรรณยุกต์",
+      "จ": "มี 32 รูป แบ่งเป็นพยัญชนะวรรค 25 รูป พื้นเสียง /qaa/ ทั้งหมด และเศษวรรค 7 รูป พื้นเสียง /qɔɔ/ ทั้งหมด"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 2 (บทที่ 2 หน้า 19) พยัญชนะเขมรตัวเต็มมีทั้งหมด 33 รูป แบ่งตามพื้นเสียงสระออกเป็น 2 กลุ่ม คือ 1) กลุ่มเสียงไม่ก้อง (อโฆษะ / Voiceless) มีพื้นเสียง /qaa/ จำนวน 15 รูป (ក ខ ច ឆ ដ ឋ ណ ត ថ ប ផ ស ហ ឡ អ) และ 2) กลุ่มเสียงก้อง (โฆษะ / Voiced) มีพื้นเสียง /qɔɔ/ จำนวน 18 รูป (គ ឃ ង ជ ឈ ញ ឌ ឍ ទ ធ ន ព ភ ម យ រ ល វ) ตัวเลือกอื่นระบุจำนวนหรือพื้นเสียงคลาดเคลื่อน"
+  },
+  {
+    "id": 7,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "พยัญชนะเขมรในข้อใดจัดอยู่ใน 'กลุ่มเสียงไม่ก้อง (อโฆษะ) พื้นเสียง /qaa/' ทั้งหมดทุกตัว",
+    "options": {
+      "ก": "ក, ច, ណ, ឡ, អ",
+      "ข": "គ, ជ, ន, ល, វ",
+      "ค": "ដ, ឌ, ឋ, ឍ, ណ",
+      "ง": "ប, ផ, ព, ភ, ម",
+      "จ": "ស, ហ, ឡ, អ, រ"
+    },
+    "answer": "ก",
+    "explanation": "พยัญชนะ ក (/kaa/), ច (/caa/), ណ (/naa/), ឡ (/laa/) และ អ (/qaa/) ล้วนเป็นพยัญชนะกลุ่มเสียงไม่ก้อง (อโฆษะ) ที่มีพื้นเสียงสระ /qaa/ ทั้งหมด (ข้อควรจำคือ ណ ท้ายวรรค ฏ และ ឡ เศษวรรค มีพื้นเสียง /qaa/ เพื่อเข้าคู่กับ ន /nɔɔ/ และ ល /lɔɔ/) ส่วนตัวเลือก ข เป็นกลุ่ม /qɔɔ/ ทั้งหมด ตัวเลือก ค มี ឌ /dɔɔ/ และ ឍ /thɔɔ/ ปะปน ตัวเลือก ง มี ព /pɔɔ/, ភ /phɔɔ/, ម /mɔɔ/ ปะปน และตัวเลือก จ มี រ /rɔɔ/ ปะปน"
+  },
+  {
+    "id": 8,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "พยัญชนะเขมรในข้อใดจัดอยู่ใน 'กลุ่มเสียงก้อง (โฆษะ) พื้นเสียง /qɔɔ/' ทั้งหมดทุกตัว",
+    "options": {
+      "ก": "ឃ, ញ, ឍ, ធ, វ",
+      "ข": "ខ, ឆ, ឋ, ថ, ស",
+      "ค": "ង, ញ, ណ, ន, ម",
+      "ง": "យ, រ, ល, វ, ឡ",
+      "จ": "គ, ជ, ឌ, ទ, ប"
+    },
+    "answer": "ก",
+    "explanation": "พยัญชนะ ឃ (/khɔɔ/), ញ (/ñɔɔ/), ឍ (/thɔɔ/), ធ (/thɔɔ/) และ វ (/wɔɔ/) ล้วนอยู่ในกลุ่มเสียงก้อง (โฆษะ) ที่มีพื้นเสียง /qɔɔ/ ทั้งสิ้น ตัวเลือก ข เป็นกลุ่ม /qaa/ ทั้งหมด ตัวเลือก ค มี ណ (/naa/) ปะปน ตัวเลือก ง มี ឡ (/laa/) ปะปน และตัวเลือก จ มี ប (/baa/) ปะปน"
+  },
+  {
+    "id": 9,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "พยัญชนะเขมรตัวใดบ้างที่เอกสารประกอบการสอนระบุเชิงอรรถไว้ว่า ใช้เฉพาะในคำยืมภาษาบาลีและภาษาสันสกฤตเช่นเดียวกับภาษาไทย",
+    "options": {
+      "ก": "ឋ, ឌ, ឍ",
+      "ข": "ក, ខ, គ",
+      "ค": "ច, ឆ, ជ",
+      "ง": "ណ, ឡ, អ",
+      "จ": "ព, ភ, ម"
+    },
+    "answer": "ก",
+    "explanation": "ในบทที่ 2 หน้า 26 เอกสารระบุเชิงอรรถไว้อย่างชัดเจนว่า 'ภาษาเขมรใช้ตัว ឋ ឌ และ ឍ (ตัว ฐ ฑ และ ฒ) ในคำยืมภาษาบาลีและภาษาสันสกฤต (เช่นเดียวกับภาษาไทย)' ส่วนพยัญชนะในตัวเลือกอื่นใช้ทั่วไปทั้งในคำเขมรแท้และคำยืม"
+  },
+  {
+    "id": 10,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "พยัญชนะเขมรในวรรคใดที่รูปพยัญชนะตัวที่ 1 กับตัวที่ 3 ไม่ได้ออกเสียงคู่กันตามระบบปกติ (คือไม่ได้คู่เสียงอโฆษะกับโฆษะในฐานกรณ์เดียวกัน)",
+    "options": {
+      "ก": "วรรค ป ได้แก่ ប /baa/ กับ ព /pɔɔ/",
+      "ข": "วรรค ก ได้แก่ ក /kaa/ กับ គ /kɔɔ/",
+      "ค": "วรรค จ ได้แก่ ច /caa/ กับ ជ /cɔɔ/",
+      "ง": "วรรค ฏ ได้แก่ ដ /daa/ กับ ឌ /dɔɔ/",
+      "จ": "วรรค ต ได้แก่ ត /taa/ กับ ទ /tɔɔ/"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักข้อ 3.1 ในบทที่ 2 หน้า 26 พยัญชนะวรรคตัวที่ 1 และตัวที่ 3 ออกเสียงคู่กัน ได้แก่ ក/kaa/-គ/kɔɔ/, ច/caa/-ជ/cɔɔ/, ដ/daa/-ឌ/dɔɔ/, ត/taa/-ទ/tɔɔ/ ยกเว้นวรรค ป คือ ប /baa/ กับ ព /pɔɔ/ ซึ่งมีเสียงพยัญชนะต้นต่างกัน (/b-/ กับ /p-/) จึงต้องใช้เครื่องหมายมุสิกทันต์และตรีสัพท์ช่วยสร้างคู่เสียง"
+  },
+  {
+    "id": 11,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "ตามหลักการคัดพยัญชนะเขมรตัวเต็มในบทที่ 2 ข้อใดจัดกลุ่มวิธีการลากเส้นพยัญชนะได้ถูกต้อง",
+    "options": {
+      "ก": "พยัญชนะที่มีการลากเส้นพาดกลางตัวพยัญชนะ ได้แก่ ម และ អ; ส่วนพยัญชนะที่ลากเส้นจากล่างขึ้นบน ได้แก่ ឌ, ន, រ, វ",
+      "ข": "พยัญชนะที่มีศกและลากเส้นจากขวาไปซ้าย ได้แก่ ក, គ, ច, ឆ; ส่วนพยัญชนะไม่มีศกที่ลากจากซ้ายไปขวา ได้แก่ ឌ, ន, រ, វ",
+      "ค": "พยัญชนะรูปซ้อน ឡ ให้ลากเส้นตัวซ้อนด้านล่าง (เชิง) ก่อน แล้วจึงเขียนตัวบนทีหลัง",
+      "ง": "พยัญชนะ ប, ស, ហ ให้เขียนเส้นศกด้านบนเป็นลำดับแรก แล้วจึงลากตัวพยัญชนะจากบนลงล่าง",
+      "จ": "พยัญชนะ ឃ, ង, ឈ, ញ, ឍ เป็นพยัญชนะที่มีศกและต้องเติมศกหลังลากเส้นจากบนลงล่าง"
+    },
+    "answer": "ก",
+    "explanation": "ตามคำอธิบายหลักการลากเส้นพยัญชนะเขมร หน้า 26: พยัญชนะที่ลากเส้นพาดกลางตัวพยัญชนะ ได้แก่ ម และ អ; พยัญชนะที่ลากเส้นจากล่างขึ้นบน ได้แก่ ឌ, ន, រ, វ; พยัญชนะส่วนใหญ่และที่มีศกจะลากเส้นจากซ้ายไปขวาแล้วเติมศก (หรือเขียนศกเส้นสุดท้ายใน ប ស ហ); และพยัญชนะรูปซ้อน ឡ ต้องเขียนตัวบนก่อนแล้วจึงเขียนตัวที่ซ้อนด้านล่างทีหลัง ตัวเลือก ข, ค, ง และ จ อธิบายทิศทางและลำดับการเขียนผิด"
+  },
+  {
+    "id": 12,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "สระจม (สระนิสสัย) และสระลอย (สระเต็มตัว) ในภาษาเขมรมีจำนวนกี่รูปตามลำดับ และมีความแตกต่างกันในด้านการใช้เขียนคำอย่างไร",
+    "options": {
+      "ก": "สระจมมี 25 รูป ต้องประสมกับพยัญชนะจึงออกเสียงได้ ส่วนสระลอยมี 13 รูป ได้รับอิทธิพลจากภาษาสันสกฤตและมีพื้นเสียงในตัวโดยไม่ต้องประสมพยัญชนะ",
+      "ข": "สระจมมี 13 รูป ต้องประสมกับพยัญชนะจึงออกเสียงได้ ส่วนสระลอยมี 25 รูป สามารถใช้เดี่ยว ๆ แทนพยัญชนะต้นได้ทุกคำ",
+      "ค": "สระจมมี 21 รูป ใช้เฉพาะในคำเขมรแท้ ส่วนสระลอยมี 15 รูป ใช้เฉพาะในคำยืมภาษาบาลีและสันสกฤตเท่านั้น",
+      "ง": "สระจมมี 25 รูป มีพื้นเสียงในตัวไม่ต้องประสมพยัญชนะ ส่วนสระลอยมี 13 รูป ต้องประสมกับตัว អ เสมอ",
+      "จ": "สระจมมี 24 รูป และสระลอยมี 14 รูป โดยทั้งสองประเภทต้องเขียนกำกับไว้ด้านบนหรือด้านล่างของพยัญชนะเท่านั้น"
+    },
+    "answer": "ก",
+    "explanation": "ตามเอกสารประกอบการสอน บทที่ 2 หน้า 28 และ 34 สระจมหรือสระนิสสัย (ស្រះនិស្ស័យ) มีจำนวน 25 รูป ต้องประสมกับพยัญชนะจึงจะออกเสียงต่าง ๆ ได้ ส่วนสระลอยหรือสระเต็มตัว (ស្រះពេញតួ) มีจำนวน 13 รูป ได้รับอิทธิพลมาจากอักขรวิธีการเขียนสระลอยในภาษาสันสกฤต เป็นสระที่มีพื้นเสียงในตัวโดยไม่ต้องประสมกับพยัญชนะ เช่น ឬ (หรือ), ឮ (ได้ยิน) ตัวเลือกอื่นระบุจำนวนและหน้าที่ของสระไม่ถูกต้อง"
+  },
+  {
+    "id": 13,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "สระลอยคู่ใดต่อไปนี้เป็นสระที่มีรูปซ้อนกัน ซึ่งมีหลักการคัดให้เขียนตัวบนก่อนแล้วจึงเขียนตัวที่ซ้อนอยู่ด้านล่าง (เชิง) ทีหลัง",
+    "options": {
+      "ก": "ឩ และ ឰ",
+      "ข": "ឥ และ ឧ",
+      "ค": "ឫ และ ឬ",
+      "ง": "ឭ และ ឮ",
+      "จ": "ឯ และ ឱ"
+    },
+    "answer": "ก",
+    "explanation": "ตามเอกสารประกอบการสอน บทที่ 2 หน้า 36 หลักการลากเส้นสระลอยระบุว่า สระที่มีรูปซ้อนกันจะเขียนตัวบนก่อนแล้วจึงเขียนตัวที่ซ้อนอยู่ด้านล่างหรือที่เรียกว่า 'เชิง' ทีหลัง คือสระ ឩ (/qou/) และสระ ឰ (/qay/) ส่วน ឥ, ឧ, ឪ ลากซ้ายไปขวาหรือบนลงล่าง; ឦ, ឯ, ឱ, ឳ ลากตัวสระแล้วเติมศก; และ ឫ, ឬ, ឭ, ឮ ลากซ้ายไปขวาแล้วเติมเส้นตรงเชิงสระ"
+  },
+  {
+    "id": 14,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "ตามหลักอักขรวิธีข้อ 1.3.1 การเขียนสระจมกลุ่มใดประสมกับพยัญชนะจะต้องเขียนต่อเนื่องกับรูปพยัญชนะหรือประสมกับเส้นศกของพยัญชนะ",
+    "options": {
+      "ก": "สระ ា, ាំ, ៅ, ោ, ោះ เช่น ជា, ចាំ, នាំ, គោ, ទៅ, កោះ",
+      "ข": "สระ ិ, ី, ឹ, ឺ, ុ เช่น កិ, កី, កឹ, កឺ, កុ",
+      "ค": "สระ េ, ែ, ៃ, េះ, ែះ เช่น កេ, កែ, កៃ, កេះ, កែះ",
+      "ง": "สระ ួ, ឿ, ៀ, ុំ, ំ เช่น កួ, កឿ, កៀ, កុំ, កំ",
+      "จ": "สระลอยทุกตัวเมื่อนำมาประสมกับพยัญชนะกลุ่มเสียง /qaa/ และ /qɔɔ/"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักอักขรวิธีข้อ 1.3.1 ในบทที่ 2 หน้า 32 ระบุว่า 'การเขียนรูปสระ ា, ាំ, ៅ, ោ, ោះ ประสมกับพยัญชนะ ให้เขียนต่อเนื่องกับรูปพยัญชนะหรือประสมกับเส้นศก เช่น ជា (ชา), ចាំ (จำ), នាំ (นำ), គោ (โค), ទៅ (เทา), កោះ (เกาะ)' ส่วนสระในตัวเลือก ข, ค และ ง เขียนแยกส่วนบน ล่าง หรือหน้าพยัญชนะโดยไม่เชื่อมเส้นศก"
+  },
+  {
+    "id": 15,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "สระจมชุดใดในตารางที่ 12 ที่เอกสารกำหนดว่าเสียงสระจะเปลี่ยนแปลงไปเมื่อมีพยัญชนะตัวสะกดตามหลัง",
+    "options": {
+      "ก": "สระ ិ, สระ េ (เฉพาะเมื่อสะกดด้วยพยัญชนะวรรค จ) และรูป ូវ",
+      "ข": "สระ ា, สระ ោ และสระ ៅ เมื่อสะกดด้วยพยัญชนะวรรค ก ทุกตัว",
+      "ค": "สระ ួ, สระ ឿ และสระ ៀ เมื่อสะกดด้วยพยัญชนะเศษวรรค",
+      "ง": "สระ ុ, สระ ូ และสระ ើ เมื่อสะกดด้วยพยัญชนะท้ายวรรค ង ញ ណ ន ម",
+      "จ": "สระ ែ, สระ ៃ และสระ ាំ เมื่อสะกดด้วยพยัญชนะวรรค ต และวรรค ป"
+    },
+    "answer": "ก",
+    "explanation": "ตามหัวข้อ 1.3.4 และตารางที่ 12 ในบทที่ 2 หน้า 33 สระจมที่มีการเปลี่ยนเสียงเมื่อมีตัวสะกดได้แก่ สระ ិ (กลุ่ม /qaa/ จาก [e] เป็น [ə], กลุ่ม /qɔɔ/ จาก [i] เป็น [ɨ]), สระ េ เฉพาะเมื่อสะกดด้วยพยัญชนะวรรค จ คือ ច ជ ញ (กลุ่ม /qaa/ จาก [ei] เป็น [ə], กลุ่ม /qɔɔ/ จาก [ee] เป็น [ɨ]) และรูป ូវ (กลุ่ม /qaa/ จาก [ouw] เป็น [əw], กลุ่ม /qɔɔ/ จาก [uuw] เป็น [iw]) ตัวเลือกอื่นระบุรูปสระและเงื่อนไขไม่ตรงกับตารางที่ 12"
+  },
+  {
+    "id": 16,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "พยัญชนะท้ายวรรคและเศษวรรคในกลุ่มเสียง /qɔɔ/ ที่ไม่มีคู่เสียง /qaa/ จึงต้องเติมเครื่องหมายมุสิกทันต์ (៉) มีทั้งหมดกี่ตัว และได้แก่พยัญชนะใดบ้าง",
+    "options": {
+      "ก": "มี 6 ตัว ได้แก่ ង, ញ, ម, យ, រ, វ",
+      "ข": "มี 4 ตัว ได้แก่ ស, ហ, អ, ប",
+      "ค": "มี 5 ตัว ได้แก่ ង, ញ, ណ, ន, ម",
+      "ง": "มี 4 ตัว ได้แก่ យ, រ, ល, វ",
+      "จ": "มี 7 ตัว ได้แก่ ង, ញ, ន, ម, យ, រ, ល"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักข้อ 3.4 ในบทที่ 2 หน้า 26 พยัญชนะท้ายวรรคและเศษวรรคในกลุ่มเสียง /qɔɔ/ ที่ไม่มีคู่เสียง /qaa/ มีทั้งหมด 6 ตัว ได้แก่ ង (/ŋɔɔ/), ញ (/ñɔɔ/), ម (/mɔɔ/), យ (/yɔɔ/), រ (/rɔɔ/) และ វ (/wɔɔ/) เมื่อเติมมุสิกทันต์จะได้คู่เสียง /qaa/ เป็น ង៉, ញ៉, ម៉, យ៉, រ៉, វ៉ (ส่วน ន มีคู่เสียงคือ ណ และ ល มีคู่เสียงคือ ឡ อยู่แล้วจึงไม่ต้องเติมมุสิกทันต์) ตัวเลือกอื่นระบุจำนวนและพยัญชนะผิด"
+  },
+  {
+    "id": 17,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "พยัญชนะในกลุ่มเสียง /qaa/ ที่ไม่มีคู่เสียง /qɔɔ/ จึงต้องเติมเครื่องหมายตรีสัพท์ (៊) มีทั้งหมดกี่ตัว และได้แก่พยัญชนะใดบ้าง",
+    "options": {
+      "ก": "มี 4 ตัว ได้แก่ ស, ហ, អ, ប",
+      "ข": "มี 6 ตัว ได้แก่ ង, ញ, ម, យ, រ, វ",
+      "ค": "มี 3 ตัว ได้แก่ ស, ហ, អ",
+      "ง": "มี 5 ตัว ได้แก่ ស, ហ, ឡ, អ, ប",
+      "จ": "มี 4 ตัว ได้แก่ ក, ច, ដ, ត"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักข้อ 3.5 ในบทที่ 2 หน้า 27 พยัญชนะเศษวรรคที่อยู่ในกลุ่มเสียง /qaa/ และตัว ប /baa/ ที่ไม่มีคู่เสียง /qɔɔ/ มี 4 ตัว ได้แก่ ស (/saa/ -> ស៊ /sɔɔ/), ហ (/haa/ -> ហ៊ /hɔɔ/), អ (/qaa/ -> អ៊ /qɔɔ/) และ ប (/baa/ -> ប៊ /bɔɔ/) ส่วน ឡ มีคู่เสียงคือ ល อยู่แล้ว ตัวเลือกอื่นระบุจำนวนหรือพยัญชนะไม่ถูกต้อง"
+  },
+  {
+    "id": 18,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "ข้อใดใช้เครื่องหมาย 'มุสิกทันต์ (៉)' และ 'ตรีสัพท์ (៊)' เพื่อแปลงเสียงพยัญชนะเขมรได้ถูกต้องทุกตัว",
+    "options": {
+      "ก": "ម៉ /maa/, រ៉ /raa/, វ៉ /waa/, ប៉ /paa/, ស៊ /sɔɔ/, ប៊ /bɔɔ/",
+      "ข": "ម៊ /maa/, រ៊ /raa/, វ៉ /waa/, ប៊ /paa/, ស៉ /sɔɔ/, ប៉ /bɔɔ/",
+      "ค": "ង៉ /ŋaa/, ន៉ /naa/, ល៉ /laa/, ហ៊ /hɔɔ/, អ៊ /qɔɔ/, ឡ៊ /lɔɔ/",
+      "ง": "ញ៉ /ñaa/, យ៉ /yaa/, ព៉ /paa/, ស៊ /sɔɔ/, ហ៊ /hɔɔ/, យ៊ /yɔɔ/",
+      "จ": "ង៉ /ŋɔɔ/, ញ៉ /ñɔɔ/, ម៉ /mɔɔ/, ស៊ /saa/, ហ៊ /haa/, អ៊ /qaa/"
+    },
+    "answer": "ก",
+    "explanation": "ตรวจสอบแต่ละตัวในตัวเลือก ก: มุสิกทันต์เปลี่ยนเสียงกลุ่ม /qɔɔ/ เป็น /qaa/ ได้แก่ ម៉ /maa/, រ៉ /raa/, វ៉ /waa/ และข้อยกเว้นข้อ 3.6 เติมมุสิกทันต์บน ប เป็น ប៉ /paa/ (คู่กับ ព /pɔɔ/); ส่วนตรีสัพท์เปลี่ยนเสียงกลุ่ม /qaa/ เป็น /qɔɔ/ ได้แก่ ស៊ /sɔɔ/ และ ប៊ /bɔɔ/ ถูกต้องครบทุกตัว ตัวเลือก ข สลับเครื่องหมาย ตัวเลือก ค เติมบน ន, ល, ឡ ที่มีคู่เสียงอยู่แล้ว ตัวเลือก ง เติมบน ព และ យ៊ ผิดกฎ และตัวเลือก จ ระบุพื้นเสียงสระสลับกลุ่มกัน"
+  },
+  {
+    "id": 19,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "เมื่อต้องการเขียนคำเขมรที่ประกอบด้วยเครื่องหมายมุสิกทันต์ (៉) หรือตรีสัพท์ (៊) ร่วมกับสระบน เช่น คำว่า 'กิน' (/sii/) และ 'รับประทาน' (/ñam/) ต้องเขียนรูปอักขรวิธีอย่างไรจึงจะถูกต้อง",
+    "options": {
+      "ก": "เขียนเป็น ស៊ី และ ញ៉ាំ โดยเปลี่ยนรูปเครื่องหมายมุสิกทันต์และตรีสัพท์เป็นรูปสระ ុ ด้านล่างพยัญชนะแทน",
+      "ข": "เขียนเป็น ស៊៊ី และ ញ៉ាំ โดยคงเครื่องหมายมุสิกทันต์และตรีสัพท์ไว้เหนือสระบนตามเดิม",
+      "ค": "เขียนเป็น សី และ ញាំ โดยตัดเครื่องหมายมุสิกทันต์และตรีสัพท์ทิ้งทั้งหมดเมื่อมีสระบน",
+      "ง": "เขียนเป็น ស៊ុ និង ញ៉ុ โดยเปลี่ยนสระบนทั้งหมดให้กลายเป็นสระอุแทน",
+      "จ": "เขียนเป็น ស៊ី และ ញ៉ាំ ได้เฉพาะในอักษรมูล ส่วนในอักษรโฌให้ใช้เครื่องหมายรัสสัญญาแทน"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎอักขรวิธีข้อ 1.3.3 ในบทที่ 2 หน้า 33 เมื่อคำที่ประกอบด้วยเครื่องหมายมุสิกทันต์ (៉) หรือตรีสัพท์ (៊) มีรูปสระบนประกอบอยู่ด้วย (เช่น สระ ី หรือ ាំ) จะต้องเปลี่ยนรูปเครื่องหมายทั้งสองเป็นรูปสระ ុ อยู่ใต้พยัญชนะแทน เพื่อป้องกันการซ้อนทับกันด้านบน จึงเขียนเป็น ស៊ី (/sii/) และ ញ៉ាំ (/ñam/) ตัวเลือกอื่นผิดหลักอักขรวิธีเขมร"
+  },
+  {
+    "id": 20,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "คำเขมรชุดใดต่อไปนี้แสดงการเปลี่ยนรูปพยัญชนะ ប เป็น บา (បា) เมื่อประสมสระจมได้ถูกต้องทั้งหมด",
+    "options": {
+      "ก": "បាទ (ครับ), របាំ (ระบำ), បោស (กวาด), បៅ (ดูด)",
+      "ข": "បាទ (ครับ), បិទ (ปิด), បុក (ตำ), បេះ (เด็ด)",
+      "ค": "របាំ (ระบำ), បទ (บท), បង (พี่), បី (สาม)",
+      "ง": "បៅ (ดูด), បួស (บวช), បៀរ (เบียร์), បើក (เปิด)",
+      "จ": "បាទ (ครับ), ពាទ្យ (แพทย์), ផា (ผ้า), ភាសា (ภาษา)"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักอักขรวิธีข้อ 1.3.2 ในบทที่ 2 หน้า 33 พยัญชนะ ប เมื่อประสมรูปสระ ា จะเปลี่ยนรูปโค้งหักศอกเป็น បា เช่น បាទ รวมถึงเมื่อประสมกับสระ ាំ, ៅ, ោ, ោះ ก็เปลี่ยนรูปเช่นกัน เช่น របាំ, បោស, បៅ ส่วนตัวเลือก ข, ค และ ง มีคำที่ประสมสระอื่น (ិ, ុ, េ, ี, ួ, ៀ, ើ) ซึ่งตัว ប คงรูปเดิม และตัวเลือก จ เป็นพยัญชนะตัวอื่น (ព, ផ, ភ)"
+  },
+  {
+    "id": 21,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำเขมรในกลุ่มเสียง /qaa/ ต่อไปนี้: កិ, កី, កឹ, កឺ, កើ",
+    "options": {
+      "ก": "/keq/, /kəy/, /kəq/, /kəɨ/, /kaə/",
+      "ข": "/kiq/, /kii/, /kɨq/, /kɨɨ/, /kəə/",
+      "ค": "/keq/, /kii/, /kəq/, /kɨɨ/, /kaə/",
+      "ง": "/kiq/, /kəy/, /kɨq/, /kəɨ/, /kəə/",
+      "จ": "/kek/, /kəy/, /kək/, /kəɨ/, /kao/"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 10 (หน้า 28) พยัญชนะ ក อยู่ในกลุ่มเสียง /qaa/ เมื่อประสมสระจมทั้ง 5 รูปจะออกเสียงดังนี้: កិ = /keq/ (เกะ), កី = /kəy/ (เก็ย), កឹ = /kəq/ (เกอะ), កឺ = /kəɨ/ (เกอ(อื)) และ កើ = /kaə/ (เกอ(กา-เออ)) ตัวเลือก ข เป็นเสียงของพยัญชนะกลุ่ม /qɔɔ/ (គិ, គី, គឹ, គឺ, គើ) ส่วนตัวเลือก ค, ง และ จ ปะปนเสียงข้ามกลุ่มหรือสะกดสัทอักษรผิด"
+  },
+  {
+    "id": 22,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำเขมรในกลุ่มเสียง /qɔɔ/ ต่อไปนี้: គា, គេ, គែ, គៃ, គៅ",
+    "options": {
+      "ก": "/kiə/, /kee/, /kɛɛ/, /kɨy/, /kɨw/",
+      "ข": "/kaa/, /kei/, /kae/, /kay/, /kaw/",
+      "ค": "/kiə/, /kei/, /kɛɛ/, /kay/, /kɨw/",
+      "ง": "/kee/, /kɛɛ/, /kae/, /kɨy/, /kow/",
+      "จ": "/kiə/, /kee/, /kae/, /kəy/, /kəw/"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 10 (หน้า 28-29) พยัญชนะ គ อยู่ในกลุ่มเสียง /qɔɔ/ เมื่อประสมสระจมทั้ง 5 รูปจะออกเสียงดังนี้: គា = /kiə/ (เกีย), គេ = /kee/ (เก), គែ = /kɛɛ/ (แก), គៃ = /kɨy/ (กีย) และ គៅ = /kɨw/ (กิว) ตัวเลือก ข เป็นเสียงของพยัญชนะกลุ่ม /qaa/ (កា, កេ, កែ, កៃ, កៅ) ส่วนตัวเลือก ค, ง และ จ ถอดเสียงสระบางตัวผิดกลุ่ม"
+  },
+  {
+    "id": 23,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำเขมรกลุ่มสระมีนิคหิตและวิสรรชนีย์ต่อไปนี้: កំ, គំ, កាំ, គាំ, គះ, គោះ",
+    "options": {
+      "ก": "/kɑm/, /kum/, /kam/, /kŏəm/, /kĕəh/, /kŭəh/",
+      "ข": "/kam/, /kom/, /kɑm/, /kum/, /kah/, /kɑh/",
+      "ค": "/kɑm/, /kum/, /kŏəm/, /kam/, /kŭəh/, /kĕəh/",
+      "ง": "/kom/, /kum/, /kam/, /kŏəm/, /keh/, /koh/",
+      "จ": "/kɑm/, /kŭəm/, /kam/, /kum/, /kĕəh/, /kŏəh/"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 10 (ลำดับที่ 19–25 หน้า 29): 1) កំ (/qaa/ + ំ) = /kɑm/ (ก็อม) 2) គំ (/qɔɔ/ + ំ) = /kum/ (กุม) 3) កាំ (/qaa/ + ាំ) = /kam/ (กำ) 4) គាំ (/qɔɔ/ + ាំ) = /kŏəm/ (ก็วม) 5) គះ (/qɔɔ/ + ះ) = /kĕəh/ (เกียะ(ฮ)) และ 6) គោះ (/qɔɔ/ + ោះ) = /kŭəh/ (ก็วะ(ฮ)) ตัวเลือกอื่นสลับเสียงระหว่าง /qaa/ กับ /qɔɔ/ หรือสลับเสียง /kĕəh/ กับ /kŭəh/"
+  },
+  {
+    "id": 24,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำศัพท์จากแบบฝึกหัดท้ายบทที่ 2 ชุดนี้: ងារ, ជឿ, ពោះ, ដើរ, ចេះ",
+    "options": {
+      "ก": "/ŋiə/, /cɨə/, /pŭəh/, /daə/, /ceh/",
+      "ข": "/ŋaa/, /cɨə/, /pɑh/, /dəə/, /cih/",
+      "ค": "/ŋiə/, /ciə/, /pŭəh/, /daə/, /ceh/",
+      "ง": "/ŋiə/, /cɨə/, /pŏəh/, /daə/, /caeh/",
+      "จ": "/ŋaa/, /cuə/, /pŭəh/, /dəə/, /ceh/"
+    },
+    "answer": "ก",
+    "explanation": "ถอดสัทอักษรตามตารางที่ 10 (หมายเหตุ: ตัวสะกด រ ท้ายคำไม่ออกเสียง): 1) ងារ (ង กลุ่ม /qɔɔ/ + ា + រ) = /ŋiə/ 2) ជឿ (ជ กลุ่ม /qɔɔ/ + ឿ) = /cɨə/ 3) ពោះ (ព กลุ่ม /qɔɔ/ + ោះ) = /pŭəh/ 4) ដើរ (ដ กลุ่ม /qaa/ + ើ + រ) = /daə/ และ 5) ចេះ (ច กลุ่ม /qaa/ + េះ) = /ceh/ ตัวเลือกอื่นถอดเสียงสระผิดกลุ่มเสียง"
+  },
+  {
+    "id": 25,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำศัพท์จากแบบฝึกหัดท้ายบทที่ 2 ชุดนี้: លា, ដី, មារ, សួរ, ទុំ",
+    "options": {
+      "ก": "/liə/, /dəy/, /miə/, /suə/, /tum/",
+      "ข": "/laa/, /dii/, /maa/, /suə/, /tom/",
+      "ค": "/liə/, /dii/, /miə/, /suə/, /tum/",
+      "ง": "/laa/, /dəy/, /miə/, /sɨə/, /tum/",
+      "จ": "/liə/, /dəy/, /maa/, /suə/, /tŭəm/"
+    },
+    "answer": "ก",
+    "explanation": "ถอดสัทอักษรตามตารางที่ 10: 1) លា (ល กลุ่ม /qɔɔ/ + ា) = /liə/ 2) ដី (ដ กลุ่ม /qaa/ + ី) = /dəy/ 3) មារ (ម กลุ่ม /qɔɔ/ + ា + រ) = /miə/ 4) សួរ (ស กลุ่ม /qaa/ + ួ + រ) = /suə/ และ 5) ទុំ (ទ กลุ่ม /qɔɔ/ + ុំ) = /tum/ ตัวเลือกอื่นสับสนกลุ่มเสียงของ ល, ដ, ម หรือ ទ"
+  },
+  {
+    "id": 26,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำที่ประสมสระ ិ และมีตัวสะกดต่อไปนี้ตามตารางที่ 12: សិន, ចិន, មិន, គិត",
+    "options": {
+      "ก": "/sən/, /cən/, /mɨn/, /kɨt/",
+      "ข": "/seqn/, /ceqn/, /miqn/, /kiqt/",
+      "ค": "/sɨn/, /cɨn/, /mən/, /kət/",
+      "ง": "/sən/, /cən/, /mən/, /kɨt/",
+      "จ": "/sin/, /cin/, /mɨn/, /kit/"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 12 (หน้า 33) สระ ិ เมื่อมีตัวสะกดจะเปลี่ยนเสียงตามกลุ่มพยัญชนะต้น: ในกลุ่ม /qaa/ (ស, ច) เปลี่ยนจาก [e] เป็น [ə] ได้เป็น សិន /sən/ และ ចិន /cən/; ส่วนในกลุ่ม /qɔɔ/ (ម, គ) เปลี่ยนจาก [i] เป็น [ɨ] ได้เป็น មិន /mɨn/ และ គិត /kɨt/ ตัวเลือก ข ไม่เปลี่ยนเสียงเมื่อมีตัวสะกด ตัวเลือก ค สลับกลุ่ม /qaa/ กับ /qɔɔ/ และตัวเลือก ง, จ ถอดเสียงไม่ครบตามกฎ"
+  },
+  {
+    "id": 27,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำที่ประสมสระ េ และมีตัวสะกดต่อไปนี้ตามตารางที่ 12: ចេញ, ពេញ, ចេក, លេង",
+    "options": {
+      "ก": "/cəñ/, /pɨñ/, /ceek/, /leeŋ/",
+      "ข": "/ceiñ/, /peeñ/, /cək/, /lɨŋ/",
+      "ค": "/cəñ/, /pɨñ/, /cək/, /lɨŋ/",
+      "ง": "/cɨñ/, /pəñ/, /ceek/, /leeŋ/",
+      "จ": "/ceñ/, /peñ/, /ceeq/, /leeŋ/"
+    },
+    "answer": "ก",
+    "explanation": "ตามหมายเหตุในตารางที่ 12 (หน้า 33) สระ េ จะเปลี่ยนเสียงเมื่อสะกดด้วยพยัญชนะวรรค จ (ច, ជ, ញ) เท่านั้น โดยกลุ่ม /qaa/ เปลี่ยนจาก [ei] เป็น [ə] (ចេញ = /cəñ/) และกลุ่ม /qɔɔ/ เปลี่ยนจาก [ee] เป็น [ɨ] (ពេញ = /pɨñ/) ส่วนเมื่อสะกดด้วยพยัญชนะวรรคอื่น (เช่น ក, ង ในวรรค ก) จะไม่เปลี่ยนเสียงสระ ทำให้ ចេក = /ceek/ (หรือ /ceik/) และ លេង = /leeŋ/ ตัวเลือก ค นำกฎเปลี่ยนเสียงไปใช้กับตัวสะกดวรรค ก ด้วย ซึ่งผิดเงื่อนไข"
+  },
+  {
+    "id": 28,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำที่มีรูป ូវ และสระ ូ ต่อไปนี้: រដូវ, នូវ, សូរ, គូរ",
+    "options": {
+      "ก": "/ro-dəw/, /nɨw/, /sou/, /kuu/",
+      "ข": "/ro-duuw/, /nuuw/, /sou/, /kuu/",
+      "ค": "/ro-dɨw/, /nəw/, /suu/, /kou/",
+      "ง": "/ro-dəw/, /nɨw/, /suu/, /kou/",
+      "จ": "/ro-douw/, /new/, /sour/, /kuur/"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 12 (หน้า 33) รูป ូវ เมื่อมีตัวสะกด វ จะเปลี่ยนเสียงตามกลุ่มพยัญชนะต้น: ใน รដូវ พยางค์หลัง ដ อยู่ในกลุ่ม /qaa/ จึงเปลี่ยนจาก [ouw] เป็น [əw] อ่านว่า /ro-dəw/ ส่วนใน នូវ พยัญชนะต้น ន อยู่ในกลุ่ม /qɔɔ/ จึงเปลี่ยนจาก [uuw] เป็น [iw]/[ɨw] อ่านว่า /nɨw/ ขณะที่ សូរ (/sou/) และ គូរ (/kuu/) ประสมสระ ូ ตามกลุ่ม /qaa/ และ /qɔɔ/ ปกติ (และตัวสะกด រ ไม่ออกเสียง) ตัวเลือกอื่นถอดเสียงผิดกลุ่มหรือออกเสียง ร ท้ายคำ"
+  },
+  {
+    "id": 29,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำสองพยางค์ต่อไปนี้ตามกฎการอ่านข้ามกลุ่มเสียงข้อ 1.3.5: សាលា, ការី, បារី, ទាហាន, វិហារ",
+    "options": {
+      "ก": "/saa-laa/, /kaa-rəy/, /baa-rəy/, /tiə-hiən/, /wi-hiə/",
+      "ข": "/saa-liə/, /kaa-rii/, /baa-rii/, /tiə-haan/, /wi-haa/",
+      "ค": "/siə-liə/, /kiə-rii/, /biə-rii/, /taa-haan/, /wɨ-haa/",
+      "ง": "/saa-laa/, /kaa-rii/, /baa-rəy/, /tiə-haan/, /wi-hiə/",
+      "จ": "/saa-liə/, /kaa-rəy/, /baa-rii/, /tiə-hiən/, /wi-haa/"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎข้อ 1.3.5 (หน้า 33): 1) พยางค์หน้ากลุ่ม /qaa/ ดึงให้พยางค์หลังกลุ่ม /qɔɔ/ (ท้ายวรรค ង ញ ន ម และเศษวรรค យ រ ល វ) เปลี่ยนเสียงเป็นกลุ่ม /qaa/ ได้แก่ សាលា -> /saa-laa/, ការី -> /kaa-rəy/, បារី -> /baa-rəy/ 2) พยางค์หน้ากลุ่ม /qɔɔ/ ดึงให้พยัญชนะ ហ /haa/ เปลี่ยนเสียงเป็นกลุ่ม /qɔɔ/ ได้แก่ ទាហាន -> /tiə-hiən/, វិហារ -> /wi-hiə/ ตัวเลือกอื่นไม่ได้ปรับเสียงข้ามกลุ่มตามกฎ"
+  },
+  {
+    "id": 30,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "ข้อใดถอดสัทอักษรระบบ Huffman ของคำที่ใช้ 'สระลอย' ทั้ง 5 คำนี้ได้ถูกต้อง: ឥដ្ឋ, ឦសាន, ឧកញ៉ា, ឩដ្ឋ, ឪឡឹក",
+    "options": {
+      "ก": "/qət/ (หรือ /qeqt/), /qəy-saan/, /qoq-ñaa/, /qout/, /qəw-lɨk/",
+      "ข": "/qit/, /qii-saan/, /qoq-ñaa/, /qot/, /qou-lɨk/",
+      "ค": "/qət/, /qay-saan/, /qou-ñaa/, /qout/, /qaw-lɨk/",
+      "ง": "/qit/, /qəy-saan/, /qoq-ñaa/, /qout/, /qəw-lɨk/",
+      "จ": "/qət/, /qəy-saan/, /qoq-ñaa/, /qot/, /qəw-lik/"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 13 (หน้า 34): 1) ឥ สระลอยออกเสียง /qeq/, /qəq/, /qəy/ ในคำว่า ឥដ្ឋ (อิฐ) = /qət/ (หรือ /qeqt/) 2) ឦ ออกเสียง /qəy/ ใน ឦសាន (อีสาน) = /qəy-saan/ 3) ឧ ออกเสียง /qoq/ ใน ឧកញ៉ា (ออกญา) = /qoq-ñaa/ 4) ឩ ออกเสียง /qou/ ใน ឩដ្ឋ (อูฐ) = /qout/ 5) ឪ ออกเสียง /qəw/ ใน ឪឡឹក (แตงโม) = /qəw-lɨk/ ตัวเลือกอื่นถอดเสียงสระลอย ឦ, ឩ หรือ ឪ ผิดพลาด"
+  },
+  {
+    "id": 31,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "ข้อใดถอดสัทอักษรระบบ Huffman และแปลความหมายของคำที่ใช้ 'สระลอย' กลุ่ม ឯ, ឱ, ឰ, ឳ ได้ถูกต้องทั้งหมด",
+    "options": {
+      "ก": "ឯកសារ /qae-ka-saa/ (เอกสาร), ឱកាស /qao-kaah/ (โอกาส), ឰសូរ /qay-sou/ (อิศวร), ក្រឳឈូក /kra-qaw-chuuk/ (รากบัว)",
+      "ข": "ឯកសារ /qee-ka-saa/ (เอกสาร), ឱកាស /qaw-kaah/ (โอกาส), ឰសូរ /qəy-sou/ (อิศวร), ក្រឳឈូក /kra-qəw-chuuk/ (รากบัว)",
+      "ค": "ឯកសារ /qae-ka-saar/ (เอกสาร), ឱកាស /qao-kaas/ (โอกาส), ឰសូរ /qay-sour/ (อิศวร), ក្រឳឈូក /kra-qaw-chuuk/ (ดอกบัว)",
+      "ง": "ឯកសារ /qae-ka-saa/ (เอกสาร), ឱកាស /qao-kaah/ (โอกาส), ឰសូរ /qaw-sou/ (อิศวร), ក្រឳឈូក /kra-qay-chuuk/ (รากบัว)",
+      "จ": "ឯកសារ /qai-ka-saa/ (เอกสาร), ឱកាស /qoo-kaah/ (โอกาส), ឰសូរ /qay-sou/ (อิศวร), ក្រឳឈូក /kra-qou-chuuk/ (รากบัว)"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 13 (หน้า 34): 1) ឯ ออกเสียง /qae/ ใน ឯកសារ /qae-ka-saa/ แปลว่า เอกสาร 2) ឱ ออกเสียง /qao/ ใน ឱកាស /qao-kaah/ แปลว่า โอกาส 3) ឰ ออกเสียง /qay/ ใน ឰសូរ /qay-sou/ แปลว่า อิศวร และ 4) ឳ ออกเสียง /qaw/ ใน ក្រឳឈូក /kra-qaw-chuuk/ แปลว่า รากบัว ตัวเลือก ข สับสน ឦ/ឰ และ ឪ/ឳ ตัวเลือก ค ออกเสียงตัวสะกด រ ท้ายคำผิดหลัก และตัวเลือก ง, จ สลับเสียงสระ"
+  },
+  {
+    "id": 32,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "ข้อใดถอดสัทอักษรระบบ Huffman และแปลความหมายของคำที่ใช้สระลอยกลุ่ม ឫ, ឬ, ឭ, ឮ ได้ถูกต้องทั้งหมด",
+    "options": {
+      "ก": "ឫសី /rɨq-səy/ (ฤๅษี), ឬ /rɨɨ/ (หรือ), រឭក /ro-lɨq/ (คิดถึง), ឮ /lɨɨ/ (ได้ยิน)",
+      "ข": "ឫសី /rɨɨ-səy/ (ฤๅษี), ឬ /rɨq/ (หรือ), រឭក /ro-lɨɨ/ (คิดถึง), ឮ /lɨq/ (ได้ยิน)",
+      "ค": "ឫសី /lɨq-səy/ (ฤๅษี), ឬ /lɨɨ/ (หรือ), រឭក /ro-rɨq/ (คิดถึง), ឮ /rɨɨ/ (ได้ยิน)",
+      "ง": "ឫសី /rɨq-sii/ (ฤๅษี), ឬ /rɨɨ/ (ได้ยิน), រឭក /ro-lɨq/ (รำลึก), ឮ /lɨɨ/ (หรือ)",
+      "จ": "ឫសី /ruq-səy/ (ฤๅษี), ឬ /ruu/ (หรือ), រឭក /ro-luq/ (คิดถึง), ឮ /luu/ (ได้ยิน)"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 13 (ลำดับที่ 10–13 หน้า 34): 1) ឫ เสียงสั้น /rɨq/ เช่น ឫសី /rɨq-səy/ (ฤๅษี) 2) ឬ เสียงยาว /rɨɨ/ เช่น ឬ /rɨɨ/ (หรือ) 3) ឭ เสียงสั้น /lɨq/ เช่น រឭក /ro-lɨq/ (คิดถึง) และ 4) ឮ เสียงยาว /lɨɨ/ เช่น ឮ /lɨɨ/ (ได้ยิน) ตัวเลือก ข สลับสระสั้นกับสระยาว ตัวเลือก ค สลับเสียง ร กับ ล ตัวเลือก ง สลับความหมาย และตัวเลือก จ ถอดเป็นสระอุ/อู"
+  },
+  {
+    "id": 33,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การนำไปใช้",
+    "question": "หากต้องการเขียนคำเขมรที่มีเสียงอ่านว่า /bɔɔ-rəy/ (บุรี/เมือง) และ /kaa-laa/ (เวลา/กาล) ตามหลักการเปลี่ยนเสียงข้ามกลุ่มเสียง ควรเลือกใช้รูปพยัญชนะใด",
+    "options": {
+      "ก": "បុរី และ កាលា (พยางค์หน้ากลุ่ม /qaa/ ดึงให้ រ และ ល ในพยางค์หลังเปลี่ยนเสียงเป็นกลุ่ม /qaa/)",
+      "ข": "ពុរី และ គាលា (พยางค์หน้ากลุ่ม /qɔɔ/ ดึงให้ រ และ ល ในพยางค์หลังเปลี่ยนเสียงเป็นกลุ่ม /qaa/)",
+      "ค": "បុរ៉ី และ កាឡា (ต้องเติมมุสิกทันต์บน រ และเปลี่ยน ល เป็น ឡ ทุกครั้งเมื่อตามหลังกลุ่ม /qaa/)",
+      "ง": "ប៊ុរី และ កាលា (ต้องเติมตรีสัพท์บน ប เพื่อให้เข้ากับเสียงโฆษะของ រ)",
+      "จ": "បុរី และ គាលា (พยางค์หน้าต่างกลุ่มกันแต่ออกเสียงสระในพยางค์หลังเหมือนกัน)"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎข้อ 1.3.5 (หน้า 33) เมื่อพยางค์หน้าเป็นพยัญชนะกลุ่มเสียง /qaa/ (เช่น ប ใน បុរី และ ក ใน កាលា) และพยางค์หลังเป็นพยัญชนะกลุ่ม /qɔɔ/ เศษวรรค (เช่น រ และ ល) พยางค์หลังจะเปลี่ยนเสียงเป็นกลุ่ม /qaa/ โดยอัตโนมัติโดยไม่ต้องเติมเครื่องหมายมุสิกทันต์ ทำให้ បុរី อ่านว่า /bo-rəy/ และ កាលា อ่านว่า /kaa-laa/ ส่วนตัวเลือก ข และ จ ใช้พยางค์หน้ากลุ่ม /qɔɔ/ (ព, គ) ซึ่งจะอ่านเป็น /pu-rii/ และ /kiə-liə/ ตัวเลือก ค และ ง เติมเครื่องหมายกำกับเสียงผิดหลัก"
+  },
+  {
+    "id": 34,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "เปรียบเทียบเสียงสระจมในตารางที่ 10 ระหว่างพยัญชนะกลุ่ม /qaa/ กับกลุ่ม /qɔɔ/ รูปสระจมชุดใดที่พยัญชนะทั้งสองกลุ่มออกเสียงสระ 'เหมือนกันทุกประการ'",
+    "options": {
+      "ก": "สระ ួ (/quə/), สระ ឿ (/qɨə/) และ สระ ៀ (/qiə/)",
+      "ข": "สระ ា (/qaa/), สระ េ (/qei/) และ สระ ោ (/qao/)",
+      "ค": "สระ ិ (/qeq/), สระ ឹ (/qəq/) และ สระ ុ (/qoq/)",
+      "ง": "สระ ៃ (/qay/), สระ ៅ (/qaw/) และ สระ ាំ (/qam/)",
+      "จ": "สระ ះ (/qah/), สระ ុះ (/qoh/) และ สระ ោះ (/qɑh/)"
+    },
+    "answer": "ก",
+    "explanation": "จากตารางที่ 10 (หน้า 28-29) พยัญชนะกลุ่ม /qaa/ (เช่น ក) และกลุ่ม /qɔɔ/ (เช่น គ) จะออกเสียงสระจมเหมือนกันทุกประการเฉพาะในรูปสระประสม 3 รูป ได้แก่ 1) สระ ួ: កួ /kuə/ และ គួ /kuə/ (กัว) 2) สระ ឿ: កឿ /kɨə/ และ គឿ /kɨə/ (เกือ) และ 3) สระ ៀ: កៀ /kiə/ และ គៀ /kiə/ (เกีย) ส่วนสระจมอีก 22 รูปที่เหลือล้วนออกเสียงต่างกันระหว่างกลุ่ม /qaa/ กับ /qɔɔ/"
+  },
+  {
+    "id": 35,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "เปรียบเทียบคู่พยัญชนะ ណ-ន (/naa/-/nɔɔ/) และ ឡ-ល (/laa/-/lɔɔ/) กับคู่พยัญชนะ ង-ង៉ และ ម-ម៉ ข้อใดวิเคราะห์ความแตกต่างเชิงระบบได้ถูกต้อง",
+    "options": {
+      "ก": "ណ-ន และ ឡ-ល มีรูปพยัญชนะประจำคู่เสียง /qaa/ กับ /qɔɔ/ อยู่แล้วในตัวอักษรทั้ง 33 รูป จึงไม่ต้องใช้มุสิกทันต์ ส่วน ង และ ម ไม่มีรูปพยัญชนะกลุ่ม /qaa/ จึงต้องเติมมุสิกทันต์เป็น ង៉ และ ម៉",
+      "ข": "ណ และ ឡ อยู่ในกลุ่มเสียง /qɔɔ/ ส่วน ន และ ល อยู่ในกลุ่มเสียง /qaa/ เช่นเดียวกับ ង៉ และ ម៉",
+      "ค": "ทั้ง ណ, ឡ, ង และ ម ต่างต้องเติมเครื่องหมายมุสิกทันต์เมื่อต้องการให้ออกเสียงเป็นกลุ่ม /qaa/ เหมือนกันทั้งหมด",
+      "ง": "ណ-ន และ ឡ-ល เป็นพยัญชนะเศษวรรคทั้งคู่ ส่วน ង-ង៉ และ ម-ម៉ เป็นพยัญชนะวรรค ก และวรรค ต",
+      "จ": "ណ และ ឡ ใช้เฉพาะในคำยืมบาลีสันสกฤต ส่วน ង៉ และ ម៉ ใช้เฉพาะในคำเขมรโบราณสมัยก่อนพระนคร"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักข้อ 3.3 และ 3.4 ในบทที่ 2 หน้า 26 พยัญชนะท้ายวรรคและเศษวรรคมีรูปพยัญชนะที่เข้าคู่เสียง /qaa/ กับ /qɔɔ/ โดยธรรมชาติอยู่แล้ว 2 คู่ คือ ណ /naa/ - ន /nɔɔ/ และ ឡ /laa/ - ល /lɔɔ/ จึงไม่ต้องเติมเครื่องหมายมุสิกทันต์ ส่วนพยัญชนะท้ายวรรคและเศษวรรคกลุ่ม /qɔɔ/ ที่เหลืออีก 6 ตัว (ង ញ ម យ រ វ) ไม่มีรูปพยัญชนะกลุ่ม /qaa/ คู่กัน จึงต้องเติมมุสิกทันต์ (៉) เพื่อสร้างคู่เสียง"
+  },
+  {
+    "id": 36,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "วิเคราะห์ความแตกต่างระหว่างรูปเขียน ប៉ กับ ប៊ ในระบบพยัญชนะเขมร ข้อใดอธิบายฐานเสียงและคู่เสียงได้ถูกต้องสมบูรณ์",
+    "options": {
+      "ก": "ប៉ เติมมุสิกทันต์ ออกเสียง /paa/ (กลุ่ม /qaa/) เพื่อเข้าคู่กับ ព /pɔɔ/; ส่วน ប៊ เติมตรีสัพท์ ออกเสียง /bɔɔ/ (กลุ่ม /qɔɔ/) เพื่อเข้าคู่กับ ប /baa/",
+      "ข": "ប៉ เติมมุสิกทันต์ ออกเสียง /bɔɔ/ เพื่อเข้าคู่กับ ប /baa/; ส่วน ប៊ เติมตรีสัพท์ ออกเสียง /paa/ เพื่อเข้าคู่กับ ព /pɔɔ/",
+      "ค": "ทั้ง ប៉ และ ប៊ ออกเสียง /paa/ เหมือนกัน แต่ ប៉ ใช้กับสระล่าง ส่วน ប៊ ใช้กับสระบน",
+      "ง": "ប៉ ออกเสียง /phaa/ คู่กับ ភ /phɔɔ/; ส่วน ប៊ ออกเสียง /baa/ คู่กับ ព /pɔɔ/",
+      "จ": "ប៉ และ ប៊ ต่างอยู่ในกลุ่มเสียง /qɔɔ/ เหมือนกัน โดยใช้แทนพยัญชนะ ព ในคำยืมภาษาฝรั่งเศสเท่านั้น"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักข้อ 3.5 และ 3.6 (บทที่ 2 หน้า 27) พยัญชนะ ប เดิมมีเสียง /baa/ (กลุ่ม /qaa/) เมื่อเติมตรีสัพท์เป็น ប៊ จะเปลี่ยนเป็นเสียงโฆษะ /bɔɔ/ (กลุ่ม /qɔɔ/) เพื่อเข้าคู่กับ ប /baa/; ในขณะที่พยัญชนะ ព /pɔɔ/ (กลุ่ม /qɔɔ/) ไม่มีคู่เสียง /paa/ จึงกำหนดให้เติมมุสิกทันต์บนตัว ប เป็น ប៉ ออกเสียง /paa/ (กลุ่ม /qaa/) เพื่อเข้าคู่กับ ព /pɔɔ/ ตัวเลือกอื่นสลับคู่เสียงและฐานเสียง"
+  },
+  {
+    "id": 37,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "จากชุดคำในแบบฝึกหัดท้ายบทที่ 2: មិន, សិន, ចិន คำใดออกเสียงสระแตกต่างจากคำอื่น และเกิดจากปัจจัยทางภาษาศาสตร์ใด",
+    "options": {
+      "ก": "មិន /mɨn/ ออกเสียงสระต่างจาก សិន /sən/ และ ចិន /cən/ เพราะ ម อยู่กลุ่ม /qɔɔ/ จึงเปลี่ยนเสียงสระ ិ เป็น [ɨ] ส่วน ស และ ច อยู่กลุ่ม /qaa/ จึงเปลี่ยนเป็น [ə]",
+      "ข": "សិន /sɨn/ ออกเสียงสระต่างจาก មិន /mən/ และ ចិន /cən/ เพราะ ស เป็นพยัญชนะเศษวรรคที่ไม่มีคู่เสียงโฆษะ",
+      "ค": "ចិន /cin/ ออกเสียงสระต่างจาก មិន /mən/ และ សិន /sən/ เพราะเป็นคำยืมภาษาจีนจึงคงเสียงสระ [i] เดิม",
+      "ง": "ทั้งสามคำออกเสียงสระ [ə] เหมือนกันทั้งหมด เนื่องจากประสมสระ ិ และสะกดด้วยตัว ន เหมือนกัน",
+      "จ": "មិន /mon/ ออกเสียงสระต่างจากอีกสองคำ เพราะตัว ម และตัวสะกด ន เป็นพยัญชนะนาสิกทั้งคู่"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 12 (หน้า 33) ทั้ง 3 คำประสมสระ ិ และมีตัวสะกด ន เหมือนกัน แต่พยัญชนะต้นอยู่คนละกลุ่มเสียง: ស และ ច อยู่ในกลุ่ม /qaa/ เมื่อมีตัวสะกดจึงเปลี่ยนเสียงสระ ិ จาก [e] เป็น [ə] (សិន /sən/, ចិន /cən/) ส่วน ម อยู่ในกลุ่ม /qɔɔ/ เมื่อมีตัวสะกดจึงเปลี่ยนเสียงสระ ិ จาก [i] เป็น [ɨ] (មិន /mɨn/) ดังนั้น មិន จึงออกเสียงสระต่างจากอีกสองคำ"
+  },
+  {
+    "id": 38,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "จากชุดคำในแบบฝึกหัดท้ายบทที่ 2: លេង, ពេញ, ពេល คำใดออกเสียงสระแตกต่างจากคำอื่น และเพราะเหตุใด",
+    "options": {
+      "ก": "ពេញ /pɨñ/ ออกเสียงสระต่างจาก លេង /leeŋ/ และ ពេល /peel/ เพราะสระ េ ในกลุ่ม /qɔɔ/ จะเปลี่ยนเสียงจาก [ee] เป็น [ɨ] เฉพาะเมื่อสะกดด้วยพยัญชนะวรรค จ (ច, ជ, ញ) เท่านั้น",
+      "ข": "លេង /lɨŋ/ ออกเสียงสระต่างจาก ពេញ /peeñ/ และ ពេល /peel/ เพราะ ល เป็นพยัญชนะเศษวรรค",
+      "ค": "ពេល /pɨl/ ออกเสียงสระต่างจาก លេង /leeŋ/ และ ពេញ /peeñ/ เพราะตัวสะกด ល ไม่มีในมาตราสะกดไทย",
+      "ง": "ทั้งสามคำออกเสียงสระ [ee] เหมือนกันทั้งหมด เพราะพยัญชนะต้น ល และ ព อยู่ในกลุ่มเสียง /qɔɔ/ เหมือนกัน",
+      "จ": "ពេញ /pəñ/ ออกเสียงสระ [ə] เพราะ ព อยู่ในกลุ่ม /qaa/ ส่วน លេង และ ពេល อยู่ในกลุ่ม /qɔɔ/"
+    },
+    "answer": "ก",
+    "explanation": "พยัญชนะต้น ល และ ព ต่างอยู่ในกลุ่มเสียง /qɔɔ/ และประสมสระ េ เหมือนกันทั้ง 3 คำ แต่ตามหมายเหตุตารางที่ 12 (หน้า 33) สระ េ จะเปลี่ยนเสียงเฉพาะเมื่อสะกดด้วยพยัญชนะวรรค จ (ច, ជ, ញ) เท่านั้น ดังนั้น ពេញ (สะกดด้วย ញ วรรค จ) จึงเปลี่ยนเสียงจาก [ee] เป็น [ɨ] อ่านว่า /pɨñ/ ขณะที่ លេង (สะกดด้วย ង วรรค ก) และ ពេល (สะกดด้วย ល เศษวรรค) ยังคงเสียงสระ [ee] อ่านว่า /leeŋ/ และ /peel/"
+  },
+  {
+    "id": 39,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "จากชุดคำในแบบฝึกหัดท้ายบทที่ 2: ចេក, ចេញ, ដេក เหตุใดคำว่า ចេញ จึงออกเสียงสระแตกต่างจากคำว่า ចេក และ ដេក",
+    "options": {
+      "ก": "เพราะสระ េ ในกลุ่มเสียง /qaa/ จะเปลี่ยนเสียงจาก [ei] เป็น [ə] เฉพาะเมื่อสะกดด้วยพยัญชนะวรรค จ (ច, ជ, ញ) ส่วนตัวสะกด ក อยู่ในวรรค ก จึงคงเสียงสระเดิม",
+      "ข": "เพราะคำว่า ចេញ มีพยัญชนะต้นเป็นกลุ่มเสียง /qɔɔ/ ส่วนคำว่า ចេក และ ដេក มีพยัญชนะต้นเป็นกลุ่มเสียง /qaa/",
+      "ค": "เพราะตัวสะกด ញ บังคับให้สระทุกตัวเปลี่ยนเป็นเสียงสั้น /qɨq/ เสมอ ส่วนตัวสะกด ក ยืดเสียงสระให้ยาว",
+      "ง": "เพราะคำว่า ចេក และ ដេក เป็นคำยืมภาษาสันสกฤตจึงไม่ออกเสียงเปลี่ยนตามกฎตัวสะกดเขมร",
+      "จ": "แท้จริงแล้วทั้งสามคำออกเสียงสระ [ə] เหมือนกันทั้งหมด เนื่องจากมีพยัญชนะต้นกลุ่ม /qaa/ เหมือนกัน"
+    },
+    "answer": "ก",
+    "explanation": "ทั้ง 3 คำมีพยัญชนะต้นกลุ่มเสียง /qaa/ (ច และ ដ) และประสมสระ េ เหมือนกัน แต่ตามตารางที่ 12 (หน้า 33) สระ េ เปลี่ยนเสียงเฉพาะเมื่อสะกดด้วยพยัญชนะวรรค จ (ច, ជ, ញ) เท่านั้น ดังนั้น ចេញ (สะกดด้วย ញ วรรค จ) จึงเปลี่ยนเสียงจาก [ei] เป็น [ə] อ่านว่า /cəñ/ ขณะที่ ចេក และ ដេក สะกดด้วย ក (วรรค ก) จึงไม่เปลี่ยนเสียงสระ"
+  },
+  {
+    "id": 40,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "จากชุดคำในแบบฝึกหัดท้ายบทที่ 2: ចៅ, នៅ, នូវ ข้อใดวิเคราะห์เสียงสระและเสียงตัวสะกดของคำทั้งสามได้ถูกต้อง",
+    "options": {
+      "ก": "នៅ และ នូវ ออกเสียงเหมือนกันทุกประการคือ /nɨw/ (พยัญชนะต้น ន กลุ่ม /qɔɔ/ และมีเสียงตัวสะกด /-w/) ส่วน ចៅ ออกเสียง /caw/ เพราะ ច อยู่กลุ่ม /qaa/",
+      "ข": "នៅ /naw/ และ ចៅ /caw/ ออกเสียงเหมือนกันเพราะประสมสระ ៅ เหมือนกัน ส่วน នូវ ออกเสียง /nuuw/ ไม่มีตัวสะกด",
+      "ค": "ทั้งสามคำออกเสียงสระ /qaw/ เหมือนกันทั้งหมด เนื่องจากมีเสียงตัวสะกด /-w/ ท้ายพยางค์เหมือนกัน",
+      "ง": "នៅ /nɨw/ กับ នូវ /new/ ออกเสียงสระต่างกันเสมอ ส่วน ចៅ /cɨw/ ออกเสียงสระเหมือน នៅ",
+      "จ": "នូវ ออกเสียงสระยาว /nou/ ส่วน នៅ และ ចៅ ออกเสียงสระสั้น /nɑw/ และ /cɑw/"
+    },
+    "answer": "ก",
+    "explanation": "เมื่อวิเคราะห์ตามตารางที่ 10 และตารางที่ 12: 1) នៅ (ន กลุ่ม /qɔɔ/ + สระ ៅ) ออกเสียง /nɨw/ 2) នូវ (ន กลุ่ม /qɔɔ/ + รูป ូវ มีตัวสะกด វ เปลี่ยนจาก [uuw] เป็น [ɨw]) ออกเสียง /nɨw/ เช่นกัน และ 3) ចៅ (ច กลุ่ม /qaa/ + สระ ៅ) ออกเสียง /caw/ ดังนั้น នៅ และ នូវ จึงออกเสียงเหมือนกันทุกประการและต่างจาก ចៅ"
+  },
+  {
+    "id": 41,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "จากชุดคำในแบบฝึกหัดท้ายบทที่ 2: សូរ, នូវ, រដូវ (พิจารณาพยางค์ท้าย) คำใดออกเสียงสระแตกต่างจากคำอื่น และเพราะเหตุใด",
+    "options": {
+      "ก": "ทั้งสามคำออกเสียงสระแตกต่างกันทั้งหมด คือ សូរ /sou/ (สระ ូ ในกลุ่ม /qaa/), នូវ /nɨw/ (รูป ូវ ในกลุ่ม /qɔɔ/) และ រដូវ /ro-dəw/ (รูป ូវ ในกลุ่ม /qaa/)",
+      "ข": "សូរ /sou/ ออกเสียงต่างจาก នូវ และ រដូវ เพราะ សូរ ประสมสระ ូ ส่วน នូវ และ រដូវ ออกเสียงสระ /qəw/ เหมือนกัน",
+      "ค": "នូវ /nɨw/ ออกเสียงต่างจาก សូរ และ រដូវ ซึ่งออกเสียง /sou/ และ /ro-dou/ เหมือนกัน",
+      "ง": "រដូវ /ro-dəw/ ออกเสียงต่างจาก សូរ และ នូវ ซึ่งออกเสียง /sou/ และ /nou/ เหมือนกัน",
+      "จ": "ทั้งสามคำออกเสียงสระ /qou/ เหมือนกันทั้งหมด เนื่องจากมีฐานเสียงสระอูเหมือนกัน"
+    },
+    "answer": "ก",
+    "explanation": "เมื่อถอดเสียงทีละคำ: 1) សូរ (ស กลุ่ม /qaa/ + สระ ូ + ตัวสะกด រ ไม่ออกเสียง) = /sou/ 2) នូវ (ន กลุ่ม /qɔɔ/ + รูป ូវ เปลี่ยนเสียงเมื่อมีตัวสะกด) = /nɨw/ และ 3) រដូវ (พยางค์ท้าย ដ กลุ่ม /qaa/ + รูป ូវ เปลี่ยนเสียงเมื่อมีตัวสะกด) = /ro-dəw/ จะเห็นได้ว่าทั้งสามคำออกเสียงสระต่างกันทั้งหมด (/ou/, /ɨw/, /əw/)"
+  },
+  {
+    "id": 42,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "เปรียบเทียบการออกเสียงพยางค์ที่สองในคู่คำ សាលា กับ វេលា และ ការី กับ នារី ข้อใดวิเคราะห์ได้ถูกต้องตามกฎการอ่านคำสองพยางค์",
+    "options": {
+      "ก": "ใน សាលា /saa-laa/ และ ការី /kaa-rəy/ พยางค์หน้าเป็นกลุ่ม /qaa/ จึงดึงให้ ល และ រ เปลี่ยนเสียงเป็นกลุ่ม /qaa/; ส่วน វេលា /wee-liə/ และ នារី /niə-rii/ พยางค์หน้าเป็นกลุ่ม /qɔɔ/ พยางค์หลังจึงคงเสียงกลุ่ม /qɔɔ/ เดิม",
+      "ข": "ทั้ง 4 คำออกเสียงสระในพยางค์หลังเป็นกลุ่ม /qɔɔ/ เหมือนกันทั้งหมด เพราะ ល และ រ อยู่ในกลุ่มเสียง /qɔɔ/",
+      "ค": "ใน វេលា และ នារី พยางค์หลังต้องเปลี่ยนเสียงเป็น /qaa/ เหมือนกัน เพราะ ល และ រ เป็นพยัญชนะเศษวรรค",
+      "ง": "សាលា และ វេលា ออกเสียงพยางค์หลังเหมือนกันคือ /laa/ ส่วน ការី และ នារី ออกเสียงพยางค์หลังเหมือนกันคือ /rii/",
+      "จ": "กฎการเปลี่ยนเสียงข้ามกลุ่มเสียงใช้เฉพาะกับพยัญชนะท้ายวรรค (ង ញ ន ម) เท่านั้น ไม่รวมเศษวรรค (ល រ)"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎข้อ 1.3.5 (หน้า 33) และแบบฝึกหัดข้อ 5 (หน้า 39) พยางค์หน้ากลุ่ม /qaa/ (ស, ក) จะดึงให้พยางค์หลังกลุ่ม /qɔɔ/ ท้ายวรรค 4 ตัวและเศษวรรค 4 ตัว (ល, រ) เปลี่ยนเสียงเป็นกลุ่ม /qaa/ จึงอ่าน សាលា /saa-laa/ และ ការី /kaa-rəy/ ส่วนใน វេលា /wee-liə/ และ នារី /niə-rii/ พยางค์หน้า (វ, ន) เป็นกลุ่ม /qɔɔ/ อยู่แล้ว พยางค์หลังจึงคงเสียงกลุ่ม /qɔɔ/ ตามเดิม"
+  },
+  {
+    "id": 43,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "เปรียบเทียบพยางค์ที่สอง (ហារ) ในคู่คำ អាហារ กับ វិហារ และพยางค์ที่สองในคู่คำ នាទី กับ អំពី ข้อใดวิเคราะห์ได้ถูกต้อง",
+    "options": {
+      "ก": "អាហារ /qaa-haa/ คงเสียงกลุ่ม /qaa/ ส่วน វិហារ /wi-hiə/ พยางค์หน้า វ (/qɔɔ/) ดึงให้ ហ เปลี่ยนเสียงเป็น /qɔɔ/; ขณะที่ នាទី /niə-tii/ และ អំពី /qɑm-pii/ ออกเสียงพยางค์หลัง /tii/ และ /pii/ เหมือนกันเพราะ ទ และ ព อยู่กลุ่ม /qɔɔ/ และไม่ถูกดึงเปลี่ยนเสียง",
+      "ข": "ทั้ง 4 คำออกเสียงสระในพยางค์หลังเป็นกลุ่ม /qaa/ เหมือนกันทั้งหมดเพราะพยางค์หน้ามีอิทธิพลครอบงำพยางค์หลังทุกตัว",
+      "ค": "ในคำว่า អំពី พยางค์หน้า អ (/qaa/) ดึงให้ ព (/qɔɔ/) เปลี่ยนเสียงเป็นกลุ่ม /qaa/ จึงอ่านว่า /qɑm-pəy/",
+      "ง": "ในคำว่า វិហារ พยัญชนะ ហ คงเสียง /haa/ ตามเดิมเพราะ ហ เป็นพยัญชนะเศษวรรคที่ไม่เปลี่ยนกลุ่มเสียง",
+      "จ": "ในคำว่า នាទី พยางค์หน้า ន ดึงให้ ទ เปลี่ยนเสียงเป็นกลุ่ม /qaa/ จึงอ่านว่า /niə-təy/"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎข้อ 1.3.5 (หน้า 33) และแบบฝึกหัดข้อ 5 (หน้า 39): 1) พยัญชนะ ហ /haa/ เมื่อตามหลังกลุ่ม /qɔɔ/ (เช่น វ ใน វិហារ) จะเปลี่ยนเสียงเป็น /qɔɔ/ อ่านว่า /wi-hiə/ ต่างจาก អាហារ /qaa-haa/ 2) ในคู่ នាទី /niə-tii/ กับ អំពី /qɑm-pii/ แม้ អ ใน អំពី จะอยู่กลุ่ม /qaa/ แต่พยัญชนะ ព ในพยางค์หลังเป็นพยัญชนะวรรค ป ตัวที่ 3 (ไม่ใช่ท้ายวรรค 4 ตัวหรือเศษวรรค 4 ตัว) จึงไม่เปลี่ยนเสียงเป็น /qaa/ และยังคงออกเสียง /pii/ เหมือน /tii/ ใน នាទី"
+  },
+  {
+    "id": 44,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "จากแบบฝึกหัดท้ายบทที่ 2 ข้อ 5 (5): คู่คำ គូ กับ បារី (พยางค์ท้าย) ข้อใดวิเคราะห์ความเหมือนและความต่างของการออกเสียงสระได้ถูกต้อง",
+    "options": {
+      "ก": "គូ /kuu/ และพยางค์ท้ายของ បារី /baa-rəy/ ออกเสียงสระต่างกัน เพราะ គូ ประสมสระ ូ ในกลุ่ม /qɔɔ/ ส่วน បារី มี ប (/qaa/) ดึงให้ រ (/qɔɔ/ เศษวรรค) เปลี่ยนเสียงเป็น /qaa/ สระ ី จึงออกเสียง /qəy/",
+      "ข": "គូ และพยางค์ท้ายของ បារី ออกเสียงสระ /qii/ เหมือนกันเพราะมีเสียงสระเสียงยาวเหมือนกัน",
+      "ค": "គូ ออกเสียง /kou/ เพราะอยู่กลุ่ม /qaa/ ส่วน បារី ออกเสียง /baa-rii/ เพราะ រ อยู่กลุ่ม /qɔɔ/",
+      "ง": "គូ ออกเสียง /kuu/ ส่วน បារី ออกเสียง /biə-rii/ เพราะพยัญชนะ บ ถูกตัว ร ดึงให้เปลี่ยนเป็นกลุ่ม /qɔɔ/",
+      "จ": "ทั้ง គូ และพยางค์ท้ายของ បារី ออกเสียงสระ /qəy/ เหมือนกันเพราะเป็นพยัญชนะกลุ่มโฆษะทั้งคู่"
+    },
+    "answer": "ก",
+    "explanation": "ตามแนวเฉลยในแบบฝึกหัดท้ายบทที่ 2 ข้อ 5 (5) หน้า 39: คำว่า គូ (គ กลุ่ม /qɔɔ/ + สระ ូ) ออกเสียง /kuu/ ส่วนคำว่า បារី พยางค์หน้าคือ ប (/qaa/) และพยางค์หลังคือ រ ซึ่งเป็นพยัญชนะกลุ่ม /qɔɔ/ เศษวรรค จึงต้องเปลี่ยนพื้นเสียงสระเป็นกลุ่ม /qaa/ ทำให้สระ ី ออกเสียง /qəy/ อ่านว่า /baa-rəy/ ดังนั้นพยางค์ท้ายของ បារី จึงออกเสียงสระต่างจาก គូ"
+  },
+  {
+    "id": 45,
+    "chapter": 2,
+    "chapterTitle": "บทที่ 2 พยัญชนะเขมรตัวเต็มและสระเขมร",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "เปรียบเทียบสระลอยคู่ ឫ - ឬ กับคู่ ឭ - ឮ ข้อใดวิเคราะห์ความแตกต่างด้านฐานเสียงพยัญชนะต้น ความสั้น-ยาวของสระ และความหมายของคำศัพท์ได้ถูกต้อง",
+    "options": {
+      "ก": "ឫ (/rɨq/) กับ ឬ (/rɨɨ/) มีฐานเสียง ร ต่างกันที่ความสั้น-ยาว เช่น ឫស (ราก) กับ ឬ (หรือ); ส่วน ឭ (/lɨq/) กับ ឮ (/lɨɨ/) มีฐานเสียง ล ต่างกันที่ความสั้น-ยาว เช่น រឭក (คิดถึง) กับ ឮ (ได้ยิน)",
+      "ข": "ឫ และ ឬ ออกเสียงฐาน ล (/lɨq/, /lɨɨ/) ส่วน ឭ และ ឮ ออกเสียงฐาน ร (/rɨq/, /rɨɨ/)",
+      "ค": "ឫ และ ឭ เป็นสระเสียงยาวทั้งคู่ ส่วน ឬ และ ឮ เป็นสระเสียงสั้นทั้งคู่",
+      "ง": "ทั้ง 4 รูปออกเสียงเหมือนกันคือ /rɨɨ/ แต่เขียนต่างกันเพื่อแยกคำยืมบาลีออกจากคำยืมสันสกฤตเท่านั้น",
+      "จ": "ឫ กับ ឭ ใช้เป็นคำสันธานแปลว่า 'หรือ' ส่วน ឬ กับ ឮ ใช้เป็นคำกริยาแปลว่า 'ได้ยิน'"
+    },
+    "answer": "ก",
+    "explanation": "ตามตารางที่ 13 (หน้า 34): คู่ ឫ (/rɨq/ - รึ สระสั้น เช่น ឫស = ราก, ឫសី = ฤๅษี) กับ ឬ (/rɨɨ/ - รือ สระยาว เช่น ឬ = หรือ, ឬទេ? = หรือไม่?) มีฐานเสียง ร และต่างกันที่ความสั้น-ยาว; ส่วนคู่ ឭ (/lɨq/ - ลึ สระสั้น เช่น រឭក = คิดถึง, រំឭក = รำลึก) กับ ឮ (/lɨɨ/ - ลือ สระยาว เช่น ឮ = ได้ยิน) มีฐานเสียง ล และต่างกันที่ความสั้น-ยาว ตัวเลือกอื่นสลับฐานเสียงและความสั้น-ยาวของสระ"
+  },
+  {
+    "id": 46,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "หน่วยเสียงตัวสะกดในภาษาเขมรมีทั้งหมดกี่หน่วยเสียง และจำแนกตามการเทียบเคียงกับมาตราสะกดในภาษาไทยได้อย่างไร",
+    "options": {
+      "ก": "มี 14 หน่วยเสียง แบ่งเป็นกลุ่มที่เทียบมาตราสะกดในภาษาไทยได้ 8 เสียง และกลุ่มที่ไม่มีในภาษาไทย 6 เสียง (/-c, -ñ, -l, -h, -s, -q/)",
+      "ข": "มี 14 หน่วยเสียง แบ่งเป็นกลุ่มที่เทียบมาตราสะกดในภาษาไทยได้ 9 เสียง (รวมแม่ ก กา) และกลุ่มที่ไม่มีในภาษาไทย 5 เสียง",
+      "ค": "มี 12 หน่วยเสียง แบ่งเป็นกลุ่มที่เทียบมาตราสะกดในภาษาไทยได้ 8 เสียง และกลุ่มที่ไม่มีในภาษาไทย 4 เสียง",
+      "ง": "มี 14 หน่วยเสียง แบ่งเป็นกลุ่มที่เทียบมาตราสะกดในภาษาไทยได้ 6 เสียง และกลุ่มที่ไม่มีในภาษาไทย 8 เสียง",
+      "จ": "มี 15 หน่วยเสียง แบ่งเป็นกลุ่มตัวสะกดอโฆษะ 7 เสียง และกลุ่มตัวสะกดโฆษะ 8 เสียง"
+    },
+    "answer": "ก",
+    "explanation": "ตามเอกสารประกอบการสอน บทที่ 3 (หน้า 45-50) ภาษาเขมรมีหน่วยเสียงตัวสะกดทั้งหมด 14 หน่วยเสียง แบ่งออกเป็น 2 กลุ่ม คือ 1) กลุ่มที่เทียบได้กับมาตราสะกดในภาษาไทย 8 เสียง ได้แก่ /-k, -t, -p, -ŋ, -n, -m, -y, -w/ (แม่กก กด กบ กง กน กม เกย เกอว) และ 2) กลุ่มที่ไม่มีในภาษาไทย 6 เสียง ได้แก่ /-c, -ñ, -l, -h, -s, -q/ (เทียบได้กับเสียงพยัญชนะ จ ญ ล ห ส และเสียงกักตามลำดับ)"
+  },
+  {
+    "id": 47,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "เครื่องหมายรัสสัญญา (រស្សសញ្ញា) หรือ บ็อนเต๊าะ (បន្តក់) มีหลักเกณฑ์การเปลี่ยนแปลงเสียงสระอย่างไรทั้งในพยัญชนะกลุ่มเสียง /qaa/ และ /qɔɔ/",
+    "options": {
+      "ก": "กลุ่ม /qaa/: สระไม่มีรูป -> /qɑ/, สระ ា -> /qa/; ส่วนกลุ่ม /qɔɔ/: สระไม่มีรูป -> /qŭə/ (ยกเว้นวรรค ป -> /qu/), สระ ា -> /qŏə/ (ยกเว้นวรรค ก -> /qĕə/)",
+      "ข": "กลุ่ม /qaa/: สระไม่มีรูป -> /qa/, สระ ា -> /qɑ/; ส่วนกลุ่ม /qɔɔ/: สระไม่มีรูป -> /qu/ (ยกเว้นวรรค ป -> /qŭə/), สระ ា -> /qĕə/ (ยกเว้นวรรค ก -> /qŏə/)",
+      "ค": "กลุ่ม /qaa/: สระไม่มีรูป -> /qɑ/, สระ ា -> /qa/; ส่วนกลุ่ม /qɔɔ/: สระไม่มีรูป -> /qŭə/ (ยกเว้นวรรค ก -> /qu/), สระ ា -> /qŏə/ (ยกเว้นวรรค ป -> /qĕə/)",
+      "ง": "ทั้งกลุ่ม /qaa/ และ /qɔɔ/ เมื่อประสมรัสสัญญาจะเปลี่ยนสระไม่มีรูปเป็น /qɑ/ และสระ ា เป็น /qa/ เหมือนกันทุกคำ",
+      "จ": "ใช้เขียนบนพยัญชนะต้นของคำที่มีสระ ិ, េ, ូ เพื่อเปลี่ยนเสียงสระให้สั้นลงครึ่งหนึ่ง"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎการใช้เครื่องหมายรัสสัญญาในบทที่ 3 หน้า 48–49: 1) พยัญชนะต้นกลุ่ม /qaa/ (อโฆษะ): สระไม่มีรูป (/qaa/) + ់ -> /qɑ/ (เอาะ), สระ ា (/qaa/) + ់ -> /qa/ (อะ) 2) พยัญชนะต้นกลุ่ม /qɔɔ/ (โฆษะ): สระไม่มีรูป (/qɔɔ/) + ់ -> /qŭə/ (ยกเว้นตัวสะกดวรรค ป เปลี่ยนเป็น /qu/), สระ ា (/qiə/) + ់ -> /qŏə/ (ยกเว้นตัวสะกดวรรค ก เปลี่ยนเป็น /qĕə/) ตัวเลือกอื่นสลับเสียงสระหรือสลับวรรคข้อยกเว้น"
+  },
+  {
+    "id": 48,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "ข้อกำหนดเพิ่มเติมเกี่ยวกับการใช้เครื่องหมายรัสสัญญาในข้อ 3.1 และ 3.2 ระบุอักขรวิธีและข้อยกเว้นไว้อย่างไร",
+    "options": {
+      "ก": "สระ ា สะกดด้วย ង และมีรัสสัญญาให้เปลี่ยนรูปเป็น ាំង (เช่น តាំង, ទាំង) และห้ามใช้รัสสัญญากับตัวสะกด ម เพราะมีเสียงเหมือนสระ ុំ และ ាំ (เช่น ទុំ, នាំ)",
+      "ข": "สระ ា สะกดด้วย ម และมีรัสสัญญาให้เปลี่ยนรูปเป็น ាំម (เช่น នាំម) และห้ามใช้รัสสัญญากับตัวสะกด ង ทุกกรณี",
+      "ค": "สระ ា สะกดด้วย ញ และมีรัสสัญญาให้เปลี่ยนรูปเป็น ាញ់ และอนุญาตให้ใช้รัสสัญญากับตัวสะกด ម ได้เฉพาะคำยืมบาลี",
+      "ง": "เมื่อเปลี่ยนรูปเป็น ាំង แล้วให้เลิกใช้กฎเสียงสระของรัสสัญญาและให้ออกเสียงเป็น /qam/ เหมือนกันทุกคำ",
+      "จ": "คำว่า ទុំ และ នាំ ต้องเขียนเครื่องหมายรัสสัญญากำกับบนตัว ម เป็น ទុំម់ และ នាំម់ เพื่อความชัดเจน"
+    },
+    "answer": "ก",
+    "explanation": "ตามข้อกำหนดเพิ่มเติมข้อ 3.1 และ 3.2 ในบทที่ 3 หน้า 49: 1) การเปลี่ยนรูปสระ ា เมื่อสะกดด้วย ង และประสมรัสสัญญา ให้เปลี่ยนรูปเป็น ាំង แต่ยังคงออกเสียงตามกฎรัสสัญญา เช่น តាំង /taŋ/ (มาจาก តាង់) และ ទាំង /tĕəŋ/ (มาจาก ទាង់) 2) ข้อยกเว้นจะไม่ใช้รัสสัญญาเมื่อตัวสะกดเป็นพยัญชนะ ម เพราะมีเสียงเหมือนสระ ុំ และสระ ាំ อยู่แล้ว เช่น ទុំ /tum/ (ไม่เขียน ទម់) และ នាំ /nŏəm/ (ไม่เขียน នាម់)"
+  },
+  {
+    "id": 49,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "ความรู้ความจำ",
+    "question": "หน่วยเสียงตัวสะกดกักเส้นเสียง /-q/ ในภาษาเขมรเกิดขึ้นเมื่อใดตามเกณฑ์ของ อัญชนา จิตสุทธิญาณ (2551)",
+    "options": {
+      "ก": "เกิดกับคำที่สะกดด้วยพยัญชนะวรรค ก (ក, ខ, គ, ឃ) ที่ตามหลังเสียงสระ /qa/, /qaa/, /qɔ/, /qɔɔ/, /qŭə/, /quə/, /qĕə/, /qiə/, /qɨə/",
+      "ข": "เกิดกับคำที่สะกดด้วยพยัญชนะวรรค ก (ក, ខ, គ, ឃ) ที่ตามหลังสระเสียงยาวทุกตัวรวมทั้งสระ េ, ែ, ោ",
+      "ค": "เกิดกับคำที่สะกดด้วยพยัญชนะวรรค ป (ប, ផ, ព, ភ) ที่ตามหลังสระเสียงสั้นทุกตัว",
+      "ง": "เกิดกับคำที่ประสมสระประสมวิสรรชนีย์ (ះ, ុះ, េះ, ោះ) ทุกคำในภาษาเขมร",
+      "จ": "เกิดกับคำที่สะกดด้วยพยัญชนะเศษวรรค (យ, រ, ល, វ) เฉพาะในคำยืมภาษาสันสกฤต"
+    },
+    "answer": "ก",
+    "explanation": "ตามบทที่ 3 หน้า 48 ข้อ 14 (อ้างอิง อัญชนา จิตสุทธิญาณ, 2551: 19) เสียงตัวสะกด /-q/ เป็นเสียงกักคล้ายท้ายเสียงสระเสียงสั้นในภาษาไทย ได้แก่ คำที่สะกดด้วยพยัญชนะ ក, ខ, គ, ឃ ที่ตามเสียงสระ /qa/, /qaa/, /qɔ/, /qɔɔ/, /qŭə/, /quə/, /qĕə/, /qiə/, /qɨə/ เช่น ពិបាក /pi-baaq/ (ลำบาก) และ នាគ /niəq/ (นาค)"
+  },
+  {
+    "id": 50,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การนำไปใช้",
+    "question": "คำศัพท์เขมรชุดใดต่อไปนี้มีเสียงตัวสะกดที่ไม่มีในภาษาไทยเรียงตามลำดับ /-c, -ñ, -l, -h, -s, -q/ ได้ถูกต้องครบทุกคำ",
+    "options": {
+      "ก": "អាច, អញ, ចូល, ចាស, សូមទោស, នាគ",
+      "ข": "រាជ, លាញ, ពេល, ទោស, សាប, ពិបាក",
+      "ค": "អាច, នាង, ចូល, ចាស, សូមទោស, មេឃ",
+      "ง": "រាជ, អញ, គុណ, ចាស, ទោស, នាគ",
+      "จ": "អាច, អញ, ចូល, ទោស, បាទ, ជោគ"
+    },
+    "answer": "ก",
+    "explanation": "ตรวจสอบเสียงตัวสะกดของคำในตัวเลือก ก ตามลำดับ: 1) អាច /qaac/ (สะกดด้วย ច = /-c/) 2) អញ /qañ/ (สะกดด้วย ញ = /-ñ/) 3) ចូល /coul/ (สะกดด้วย ល = /-l/) 4) ចាស /caah/ (สะกดด้วย ស = /-h/) 5) សូមទោស /soum-toos/ (พยางค์ท้ายในบริบทเน้นเสียงสะกดด้วย ស = /-s/) 6) នាគ /niəq/ (สะกดด้วย គ หลังสระ /qiə/ = /-q/) ตัวเลือกอื่นมีเสียงตัวสะกดที่ตรงกับมาตราไทยปะปนอยู่"
+  },
+  {
+    "id": 51,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำที่มีเสียงตัวสะกดเทียบมาตราไทยต่อไปนี้: មេឃ, អាសាឍ, លាភ, គុណ, ឰសូរ",
+    "options": {
+      "ก": "/meek/, /qaa-saat/, /liəp/, /kun/, /qay-sou/",
+      "ข": "/meeq/, /qaa-saat/, /liəp/, /kun/, /qaw-sou/",
+      "ค": "/meek/, /qaa-saah/, /liəp/, /kun/, /qəy-sou/",
+      "ง": "/meek/, /qaa-saat/, /laap/, /kon/, /qay-sou/",
+      "จ": "/meek/, /qaa-saat/, /liəp/, /kuun/, /qay-sour/"
+    },
+    "answer": "ก",
+    "explanation": "ตามตัวอย่างคำศัพท์ในบทที่ 3 (หน้า 45-47): 1) មេឃ = /meek/ (สะกดด้วย ឃ หลังสระ េ = /-k/) 2) អាសាឍ = /qaa-saat/ (สะกดด้วย ឍ = /-t/) 3) លាភ = /liəp/ (สะกดด้วย ភ = /-p/) 4) គុណ = /kun/ (สะกดด้วย ណ = /-n/) 5) ឰសូរ = /qay-sou/ (สระลอย ឰ มีเสียง /-y/ ในตัว และตัวสะกด រ ท้ายคำไม่ออกเสียง)"
+  },
+  {
+    "id": 52,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำที่ประสมเครื่องหมายรัสสัญญาในกลุ่มเสียง /qaa/ ต่อไปนี้: ដប់, សង់, កាត់, ណាស់",
+    "options": {
+      "ก": "/dɑp/, /sɑŋ/, /kat/, /nah/",
+      "ข": "/dap/, /saŋ/, /kɑt/, /nɑh/",
+      "ค": "/dŭəp/, /sŭəŋ/, /kŏət/, /nŏəh/",
+      "ง": "/dɑp/, /sɑŋ/, /kat/, /nas/",
+      "จ": "/dɔp/, /sɔŋ/, /kaat/, /naah/"
+    },
+    "answer": "ก",
+    "explanation": "พยัญชนะต้นทั้ง 4 คำ (ដ, ស, ក, ណ) อยู่ในกลุ่มเสียง /qaa/ (อโฆษะ): คำที่ไม่มีรูปสระประสมรัสสัญญาเปลี่ยนเสียงสระเป็น /qɑ/ ได้แก่ ដប់ /dɑp/ (10) และ សង់ /sɑŋ/ (สร้าง); ส่วนคำที่ประสมสระ ា แล้วมีรัสสัญญาเปลี่ยนเสียงสระเป็น /qa/ ได้แก่ កាត់ /kat/ (ตัด) และ ណាស់ /nah/ (มาก, สะกดด้วย ស ออกเสียง /-h/)"
+  },
+  {
+    "id": 53,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การนำไปใช้",
+    "question": "จงถอดสัทอักษรระบบ Huffman ของคำที่ประสมเครื่องหมายรัสสัญญาในกลุ่มเสียง /qɔɔ/ ต่อไปนี้: យល់, ឈប់, ទាន់, រាប់, រាក់",
+    "options": {
+      "ก": "/yŭəl/, /chup/, /tŏən/, /rŏəp/, /rĕəq/",
+      "ข": "/yŭəl/, /chŭəp/, /tŏən/, /rŏəp/, /rŏəq/",
+      "ค": "/yɑl/, /chop/, /tan/, /rap/, /raq/",
+      "ง": "/yul/, /chup/, /tĕən/, /rĕəp/, /rŏəq/",
+      "จ": "/yŭəl/, /chup/, /tŏən/, /rŏəp/, /rĕək/"
+    },
+    "answer": "ก",
+    "explanation": "พยัญชนะต้นทั้ง 5 คำ (យ, ឈ, ទ, រ) อยู่ในกลุ่มเสียง /qɔɔ/: 1) យល់ = /yŭəl/ (สระไม่มีรูป -> /qŭə/) 2) ឈប់ = /chup/ (สะกดด้วย ប วรรค ป เข้าข้อยกเว้น -> /qu/) 3) ទាន់ = /tŏən/ (สระ ា -> /qŏə/) 4) រាប់ = /rŏəp/ (สระ ា -> /qŏə/) 5) រាក់ = /rĕəq/ (สระ ា สะกดด้วย ក วรรค ก เข้าข้อยกเว้น -> /qĕə/ และตัวสะกด ក หลัง /qĕə/ ออกเสียง /-q/)"
+  },
+  {
+    "id": 54,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การนำไปใช้",
+    "question": "คำว่า តាំង (ตั้ง) และ ទាំង (ทั้ง) เปลี่ยนรูปมาจากรูปเขียนเดิมใด และถอดสัทอักษรระบบ Huffman ได้อย่างไรตามกฎข้อ 3.1",
+    "options": {
+      "ก": "តាំង มาจาก តាង់ ออกเสียง /taŋ/ และ ទាំង มาจาก ទាង់ ออกเสียง /tĕəŋ/",
+      "ข": "តាំង มาจาก តាង់ ออกเสียง /tɑŋ/ และ ទាំង มาจาก ទាង់ ออกเสียง /tŏəŋ/",
+      "ค": "តាំង มาจาก តំង ออกเสียง /tam/ และ ទាំង มาจาก ទំង ออกเสียง /tŭəŋ/",
+      "ง": "តាំង มาจาก តាង់ ออกเสียง /tĕəŋ/ และ ទាំង มาจาก ទាង់ ออกเสียง /taŋ/",
+      "จ": "តាំង มาจาก តាញ់ ออกเสียง /tañ/ และ ទាំង มาจาก ទាញ់ ออกเสียง /tĕəñ/"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎข้อ 3.1 (หน้า 49) สระ ា สะกดด้วย ង และประสมรัสสัญญา ให้เปลี่ยนรูปเป็น ាំង แต่คงออกเสียงตามกฎรัสสัญญา: តាំង (มาจาก តាង់, พยัญชนะต้น ត กลุ่ม /qaa/) ออกเสียง /taŋ/ ส่วน ទាំង (มาจาก ទាង់, พยัญชนะต้น ទ กลุ่ม /qɔɔ/ และตัวสะกด ង อยู่ในวรรค ก) จึงเข้าข้อยกเว้นให้ออกเสียงสระ /qĕə/ เป็น /tĕəŋ/"
+  },
+  {
+    "id": 55,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การนำไปใช้",
+    "question": "คำยืมจากภาษาบาลี-สันสกฤตชุดใดต่อไปนี้ต้องอ่านออกเสียงสั้นเสมือนมีเครื่องหมายรัสสัญญากำกับตามกฎข้อ 3.3",
+    "options": {
+      "ก": "ផល /pɑl/ (ผล), ជន /cŭən/ (ชน, คน), ជាដក /ciə-dɑq/ (ชาดก), គោរព /koo-rup/ (เคารพ)",
+      "ข": "ផល /paal/ (ผล), ជន /coon/ (ชน, คน), ជាដក /ciə-daaq/ (ชาดก), គោរព /koo-roop/ (เคารพ)",
+      "ค": "ផល /pal/ (ผล), ជន /cun/ (ชน, คน), ជាដក /ciə-dak/ (ชาดก), គោរព /koo-rŭəp/ (เคารพ)",
+      "ง": "ផល /pɑl/ (ผล), ជន /cŏən/ (ชน, คน), ជាដក /ciə-dɑk/ (ชาดก), គោរព /koo-rop/ (เคารพ)",
+      "จ": "ផល /pɔl/ (ผล), ជន /cŭən/ (ชน, คน), ជាដក /caa-dɑq/ (ชาดก), គោរព /kao-rup/ (เคารพ)"
+    },
+    "answer": "ก",
+    "explanation": "ตามกฎข้อ 3.3 (หน้า 49) คำยืมบาลี-สันสกฤตบางคำอ่านออกเสียงสั้นเสมือนมีรัสสัญญากำกับ ได้แก่ ផល /pɑl/ (ไม่อ่าน /paal/), ជន /cŭən/ (ไม่อ่าน /coon/), ជាដក /ciə-dɑq/ (ไม่อ่าน /ciə-daaq/) และ គោរព /koo-rup/ (ไม่อ่าน /koo-roop/ เพราะพยางค์ รพ สะกดด้วย ព วรรค ป จึงออกเสียง /qu/ เสมือนมีรัสสัญญา)"
+  },
+  {
+    "id": 56,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การนำไปใช้",
+    "question": "คู่คำใดแสดงบทบาทของเครื่องหมายรัสสัญญาในการเปลี่ยนเสียงสระและทำให้เกิดคำใหม่ที่มีความหมายแตกต่างจากคำเดิมได้ถูกต้องตามบทสรุปบทที่ 3",
+    "options": {
+      "ก": "បក (บอก, ปอก) กับ បក់ (ตำ, พัด), កាត (การ์ด) กับ កាត់ (ตัด), បាត (เงินบาท) กับ បាត់ (หาย)",
+      "ข": "បក (ตัด) กับ បក់ (บอก), កាត (หาย) กับ កាត់ (การ์ด), បាត (ตำ) กับ បាត់ (เงินบาท)",
+      "ค": "ទុំ (เกาะ) กับ ទម់ (สุก), នាំ (นำ) กับ នាម់ (นาม), ចាស (แก่) กับ ចាស់ (ค่ะ)",
+      "ง": "បាទ (เงินบาท) กับ បាត់ (ครับ), សង់ (สร้าง) กับ សង (ตัด), យល់ (หยุด) กับ ឈប់ (เข้าใจ)",
+      "จ": "ដប់ (จำนวน 10) กับ ដប (ตัด), រាប់ (ทัน) กับ រាប (นับ), ទាន់ (ราบ) กับ ទាន (ทัน)"
+    },
+    "answer": "ก",
+    "explanation": "ตามบทสรุปบทที่ 3 หน้า 50 การเติมรัสสัญญาบนพยัญชนะท้ายทำให้เสียงสระเปลี่ยนไปและเกิดคำใหม่ที่มีความหมายต่างออกไป ได้แก่ បក /baak/ (บอก, ปอก) -> បក់ /bɑk/ (ตำ, พัด), កាត /kaat/ (การ์ด) -> កាត់ /kat/ (ตัด) และ បាត /baat/ (เงินบาท) -> បាត់ /bat/ (หาย)"
+  },
+  {
+    "id": 57,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "พิจารณาคู่คำในแบบฝึกหัดท้ายบทที่ 3: ដេក กับ សាក ทั้งสองคำสะกดด้วยพยัญชนะ ក เหมือนกัน แต่มีเสียงตัวสะกดเหมือนหรือต่างกันอย่างไร",
+    "options": {
+      "ก": "ต่างกัน โดย ដេក /deek/ ออกเสียงตัวสะกด /-k/ เพราะตามหลังสระ េ ส่วน សាក /saaq/ ออกเสียงตัวสะกดกักเส้นเสียง /-q/ เพราะสะกดด้วย ក ที่ตามหลังสระ /qaa/",
+      "ข": "เหมือนกัน คือออกเสียงตัวสะกด /-k/ ทั้งสองคำ เพราะพยัญชนะสะกด ក ในภาษาเขมรออกเสียงเทียบแม่กกเสมอ",
+      "ค": "เหมือนกัน คือออกเสียงตัวสะกดกักเส้นเสียง /-q/ ทั้งสองคำ เพราะพยัญชนะต้น ដ และ ស อยู่ในกลุ่มเสียง /qaa/ เหมือนกัน",
+      "ง": "ต่างกัน โดย ដេក /deeq/ ออกเสียง /-q/ เพราะเป็นสระเสียงสั้น ส่วน សាក /saak/ ออกเสียง /-k/ เพราะเป็นสระเสียงยาว",
+      "จ": "ต่างกัน โดย ដេក ออกเสียงตัวสะกด /-t/ ส่วน សាក ออกเสียงตัวสะกด /-k/"
+    },
+    "answer": "ก",
+    "explanation": "พยัญชนะสะกดในวรรค ก (ក ខ គ ឃ) จะออกเสียงเป็นตัวสะกดกักเส้นเสียง /-q/ เฉพาะเมื่อตามหลังเสียงสระชุดที่กำหนด ได้แก่ /qa/ /qaa/ /qɔ/ /qɔɔ/ /qŭə/ /quə/ /qĕə/ /qiə/ /qɨə/ เช่น សាក /saaq/ ส่วนเมื่อตามหลังสระอื่นนอกเหนือจากชุดนี้ เช่น สระ េ ในคำว่า ដេក /deek/ จะออกเสียงตัวสะกด /-k/ ตามปกติ"
+  },
+  {
+    "id": 58,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "พิจารณาคู่คำในแบบฝึกหัดท้ายบทที่ 3: បត់ กับ រត់ และคู่คำ ចាស กับ ចាស់ ข้อใดวิเคราะห์ความเหมือนและความต่างทางเสียงได้ถูกต้อง",
+    "options": {
+      "ก": "បត់ /bɑt/ กับ រត់ /rŭət/ มีเสียงสระต่างกันเพราะพยัญชนะต้นอยู่คนละกลุ่มเสียง (/qaa/ กับ /qɔɔ/); ส่วน ចាស /caah/ กับ ចាស់ /cah/ มีเสียงสระยาว-สั้นต่างกัน (/qaa/ กับ /qa/) แต่มีเสียงตัวสะกด /-h/ เหมือนกัน",
+      "ข": "បត់ กับ រត់ ออกเสียงสระ /qɑ/ เหมือนกัน ส่วน ចាស กับ ចាស់ ออกเสียงตัวสะกดต่างกันคือ /-s/ กับ /-h/",
+      "ค": "បត់ กับ រត់ ออกเสียงสระ /qŭə/ เหมือนกัน ส่วน ចាស กับ ចាស់ ออกเสียงสระ /qaa/ เหมือนกัน",
+      "ง": "បត់ /bat/ กับ រត់ /rut/ ออกเสียงสระต่างกันตามตัวสะกด ត ส่วน ចាស กับ ចាស់ ออกเสียงสระ /qa/ เหมือนกัน",
+      "จ": "ทั้งสองคู่คำต่างออกเสียงสระและเสียงตัวสะกดเหมือนกันทุกประการในภาษาเขมรมาตรฐาน"
+    },
+    "answer": "ก",
+    "explanation": "1) ในคู่ បត់ กับ រត់: ប กลุ่ม /qaa/ + รัสสัญญา ออกเสียง /bɑt/ (/qɑ/) ส่วน រ กลุ่ม /qɔɔ/ + รัสสัญญา ออกเสียง /rŭət/ (/qŭə/) 2) ในคู่ ចាស กับ ចាស់: พยัญชนะต้น ច (/qaa/) และตัวสะกด ស (/-h/) เหมือนกัน แต่ ចាស ไม่มีรัสสัญญาจึงออกเสียงยาว /caah/ ส่วน ចាស់ มีรัสสัญญาจึงเปลี่ยนเป็นเสียงสั้น /cah/"
+  },
+  {
+    "id": 59,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "พิจารณาคู่คำในแบบฝึกหัดท้ายบทที่ 3: យប់ กับ យល់ และคู่คำ ជាប់ กับ គាត់ ข้อใดวิเคราะห์กฎและข้อยกเว้นของรัสสัญญาในกลุ่มโฆษะได้ถูกต้อง",
+    "options": {
+      "ก": "យល់ /yŭəl/ ออกเสียง /qŭə/ ตามกฎทั่วไป ส่วน យប់ /yup/ สะกดด้วย ប (วรรค ป) จึงเข้าข้อยกเว้นเป็น /qu/; ขณะที่ ជាប់ /cŏəp/ และ គាត់ /kŏət/ ออกเสียง /qŏə/ เหมือนกันเพราะข้อยกเว้นวรรค ป ใช้เฉพาะคำไม่มีรูปสระ",
+      "ข": "យប់ /yup/ และ ជាប់ /cup/ ออกเสียงสระ /qu/ เหมือนกันเพราะสะกดด้วยตัว ប ในวรรค ป เหมือนกันทั้งสองคำ",
+      "ค": "យប់ /yŭəp/ และ យល់ /yŭəl/ ออกเสียงสระ /qŭə/ เหมือนกัน ส่วน ជាប់ /cĕəp/ และ គាត់ /kŏət/ ออกเสียงสระต่างกัน",
+      "ง": "គាត់ /kŏət/ ออกเสียง /qŏə/ ส่วน ជាប់ /caap/ ออกเสียง /qaa/ เพราะ ជ เป็นพยัญชนะอโฆษะ",
+      "จ": "ទាំង 4 คำออกเสียงสระ /qŏə/ เหมือนกันทั้งหมด เนื่องจากขึ้นต้นด้วยพยัญชนะกลุ่มเสียง /qɔɔ/"
+    },
+    "answer": "ก",
+    "explanation": "ในกลุ่มเสียง /qɔɔ/: 1) คำไม่มีรูปสระ + รัสสัญญา เปลี่ยนเป็น /qŭə/ (យល់ /yŭəl/) ยกเว้นตัวสะกดวรรค ป เปลี่ยนเป็น /qu/ (យប់ /yup/) 2) คำประสมสระ ា + รัสสัญญา เปลี่ยนเป็น /qŏə/ (ជាប់ /cŏəp/, គាត់ /kŏət/) ยกเว้นเฉพาะตัวสะกดวรรค ก (เช่น រាក់ /rĕəq/) โดยข้อยกเว้นวรรค ป ไม่นำมาใช้กับสระ ា ดังนั้น ជាប់ จึงอ่าน /cŏəp/ ไม่ใช่ /cup/"
+  },
+  {
+    "id": 60,
+    "chapter": 3,
+    "chapterTitle": "บทที่ 3 เสียงตัวสะกดในภาษาเขมรและการใช้เครื่องหมายรัสสัญญา",
+    "bloomLevel": "การวิเคราะห์เปรียบเทียบ",
+    "question": "พิจารณาคู่คำในแบบฝึกหัดท้ายบทที่ 3: នាំ กับ នាម ข้อใดเปรียบเทียบเสียงสระและเสียงตัวสะกดของคำทั้งสองได้ถูกต้องสมบูรณ์",
+    "options": {
+      "ก": "มีเสียงตัวสะกด /-m/ เหมือนกัน แต่มีเสียงสระต่างกัน คือ នាំ /nŏəm/ ออกเสียงสระสั้น /qŏə/ (แทนรูป នាម់ ตามข้อยกเว้นไม่ใช้รัสสัญญากับตัวสะกด ម) ส่วน នាម /niəm/ ออกเสียงสระยาว /qiə/",
+      "ข": "มีเสียงสระ /qiə/ เหมือนกัน แต่มีเสียงตัวสะกดต่างกัน คือ នាំ ไม่มีเสียงตัวสะกด ส่วน នាម มีเสียงตัวสะกด /-m/",
+      "ค": "มีเสียงสระต่างกัน คือ នាំ /nam/ ออกเสียงสระ /qa/ ส่วน នាម /niəm/ ออกเสียงสระ /qiə/ และไม่มีเสียงตัวสะกดทั้งคู่",
+      "ง": "มีเสียงสระ /qŏə/ และเสียงตัวสะกด /-m/ เหมือนกันทุกประการ สามารถใช้เขียนแทนกันได้ในทุกบริบท",
+      "จ": "มีเสียงตัวสะกด /-n/ เหมือนกัน แต่มีเสียงสระต่างกัน คือ នាំ /nŏən/ ออกเสียงสระสั้น ส่วน នាម /niən/ ออกเสียงสระยาว"
+    },
+    "answer": "ก",
+    "explanation": "ตามหลักเกณฑ์ในบทที่ 3 หน้า 46 และหน้า 49: คำว่า នាំ /nŏəm/ ประสมสระ ាំ ซึ่งมีเสียงตัวสะกด /-m/ ในตัว และใช้แทนรูป នាម់ (เพราะข้อ 3.2 ห้ามใช้รัสสัญญากับตัวสะกด ម) เมื่อพยัญชนะต้น ន อยู่กลุ่ม /qɔɔ/ จึงออกเสียงสระสั้น /qŏə/ + /-m/ = /nŏəm/ ส่วนคำว่า នាម /niəm/ ประสมสระ ា (ในกลุ่ม /qɔɔ/ ออกเสียง /qiə/) และสะกดด้วย ម ตรงตัว = /niəm/ ดังนั้นทั้งสองคำจึงมีเสียงตัวสะกด /-m/ เหมือนกัน แต่มีเสียงสระสั้น-ยาวต่างกัน (/qŏə/ กับ /qiə/)"
+  }
+];
+
+    // =======================================================================
+    // APPLICATION STATE
+    // =======================================================================
+    const CHAPTER_CATALOG = [
+      { chapter: 1, title: "บทที่ 1: ความรู้เบื้องต้นเกี่ยวกับภาษาเขมร", targetCount: 5 },
+      { chapter: 2, title: "บทที่ 2: พยัญชนะตัวเต็มและสระเขมร", targetCount: 40 },
+      { chapter: 3, title: "บทที่ 3: เสียงตัวสะกดและเครื่องหมายรัสสัญญา", targetCount: 15 }
+    ];
+
+    const CHOICE_KEYS = ['ก', 'ข', 'ค', 'ง', 'จ'];
+
+    let state = {
+      userName: '',
+      userGroup: '',
+      mode: 'practice', // 'practice' | 'exam'
+      activeQuestions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { [questionId]: 'ก' | 'ข' | ... }
+      lockedQuestions: {}, // used in practice mode: { [questionId]: true }
+      elapsedSeconds: 0,
+      timerInterval: null,
+      reviewFilter: 'all'
+    };
+
+    // =======================================================================
+    // TEXT FORMATTING & TYPOGRAPHY HELPER (KHMER + IPA + ARROWS)
+    // =======================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderFormattedText(rawText) {
+      let safe = escapeHtml(rawText);
+
+      // แปลงสัญลักษณ์ลูกศร -> เป็น →
+      safe = safe.replace(/-&gt;/g, '→');
+
+      // จัดรูปแบบสัทอักษรระบบ Huffman / IPA ครอบคลุมสัญลักษณ์ ɨ, ŭ, ŏ, ĕ, ɑ
+      safe = safe.replace(/(\/[a-zA-Z0-9əɔɛɪʊʌŋñʔɨŭŏĕɑ\-,\s]+\/)/g, '<span class="ipa-text">$1</span>');
+
+      // จัดรูปแบบอักษรเขมร (Unicode block U+1780..U+17FF และ U+19E0..U+19FF)
+      safe = safe.replace(/([\u1780-\u17FF\u19E0-\u19FF]+)/g, '<span class="khmer-text">$1</span>');
+
+      return safe;
+    }
+
+    // =======================================================================
+    // INITIALIZATION ON PAGE LOAD
+    // =======================================================================
+    function initStartScreen() {
+      const totalLoaded = examQuestions.length;
+      document.getElementById('loadedCountBadge').textContent = `ครบชุด ${totalLoaded} ข้อ`;
+
+      // Render Chapter Summary Cards
+      const grid = document.getElementById('chapterSummaryGrid');
+      grid.innerHTML = CHAPTER_CATALOG.map(item => {
+        const count = examQuestions.filter(q => q.chapter === item.chapter).length;
+        const isReady = count > 0;
+        return `
+          <div class="p-3.5 rounded-xl border ${isReady ? 'bg-angkor-50/70 border-angkor-200' : 'bg-slate-50 border-slate-200 opacity-75'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold ${isReady ? 'text-angkor-800' : 'text-slate-500'}">บทที่ ${item.chapter}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${isReady ? 'bg-angkor-700 text-white' : 'bg-slate-200 text-slate-600'}">
+                ${isReady ? `${count} ข้อ` : 'รอเพิ่มข้อสอบ'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-700 font-medium leading-snug">
+              ${item.title.replace(/^บทที่ \d+:\s*/, '')}
+            </p>
+          </div>
+        `;
+      }).join('');
+
+      // Populate Chapter Filter Dropdown
+      const select = document.getElementById('chapterFilter');
+      let optionsHtml = `<option value="all">ทำข้อสอบทั้งหมดครบชุด (${totalLoaded} ข้อ)</option>`;
+      CHAPTER_CATALOG.forEach(item => {
+        const count = examQuestions.filter(q => q.chapter === item.chapter).length;
+        if (count > 0) {
+          optionsHtml += `<option value="${item.chapter}">เฉพาะ${item.title} (${count} ข้อ)</option>`;
+        }
+      });
+      select.innerHTML = optionsHtml;
+    }
+
+    // =======================================================================
+    // START & TIMER MANAGEMENT
+    // =======================================================================
+    function startExam(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('examineeName').value.trim();
+      if (!nameInput) return;
+
+      const groupInput = document.getElementById('examineeGroup').value.trim();
+      const chapterChoice = document.getElementById('chapterFilter').value;
+      const modeChoice = document.querySelector('input[name="examMode"]:checked').value;
+
+      const filtered = chapterChoice === 'all'
+        ? [...examQuestions]
+        : examQuestions.filter(q => q.chapter === Number(chapterChoice));
+
+      if (filtered.length === 0) {
+        alert('ไม่พบข้อสอบในหมวดที่เลือก กรุณาเลือกหมวดอื่น');
+        return;
+      }
+
+      state = {
+        userName: nameInput,
+        userGroup: groupInput,
+        mode: modeChoice,
+        activeQuestions: filtered,
+        currentIndex: 0,
+        userAnswers: {},
+        lockedQuestions: {},
+        elapsedSeconds: 0,
+        timerInterval: null,
+        reviewFilter: 'all'
+      };
+
+      // Update Header UI
+      document.getElementById('headerUserName').textContent = `ผู้สอบ: ${state.userName}`;
+      const modeBadge = document.getElementById('headerModeBadge');
+      if (state.mode === 'practice') {
+        modeBadge.textContent = 'โหมดฝึกฝน (เฉลยทันที)';
+        modeBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
+        document.getElementById('legendPracticeCorrect').classList.replace('hidden', 'flex');
+        document.getElementById('legendPracticeWrong').classList.replace('hidden', 'flex');
+      } else {
+        modeBadge.textContent = 'โหมดสอบจริง';
+        modeBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-200 border border-gold-400/40';
+        document.getElementById('legendPracticeCorrect').classList.replace('flex', 'hidden');
+        document.getElementById('legendPracticeWrong').classList.replace('flex', 'hidden');
+      }
+
+      document.getElementById('headerExamStatus').classList.replace('hidden', 'flex');
+      document.getElementById('topProgressBarContainer').classList.remove('hidden');
+
+      // Switch screens
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+
+      startTimer();
+      renderCurrentQuestion();
+      renderNavigators();
+      updateProgressIndicators();
+    }
+
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds++;
+        const timerEl = document.getElementById('sidebarTimer');
+        if (timerEl) timerEl.textContent = formatDuration(state.elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatDuration(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // =======================================================================
+    // RENDER QUESTION & HANDLE ANSWERS
+    // =======================================================================
+    function renderCurrentQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const selectedChoice = state.userAnswers[q.id];
+      const isLocked = state.mode === 'practice' && Boolean(state.lockedQuestions[q.id]);
+
+      // Badges
+      document.getElementById('questionNumberBadge').textContent = `ข้อที่ ${state.currentIndex + 1} / ${total}`;
+      document.getElementById('questionChapterBadge').textContent = q.chapterTitle;
+      document.getElementById('questionBloomBadge').textContent = `ทักษะ: ${q.bloomLevel}`;
+
+      // Stem
+      document.getElementById('questionStem').innerHTML = `${q.id}. ${renderFormattedText(q.question)}`;
+
+      // Options
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = CHOICE_KEYS.map(key => {
+        const optionText = q.options[key];
+        const isSelected = selectedChoice === key;
+        const isCorrectOption = q.answer === key;
+
+        let cardStyle = 'border-slate-200 bg-white hover:border-angkor-400 hover:bg-angkor-50/30';
+        let badgeStyle = 'bg-slate-100 text-slate-700 border-slate-300';
+        let statusIcon = '';
+
+        if (isLocked) {
+          if (isCorrectOption) {
+            cardStyle = 'border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500 locked';
+            badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full shrink-0">เฉลยที่ถูก</span>`;
+          } else if (isSelected && !isCorrectOption) {
+            cardStyle = 'border-rose-500 bg-rose-50/80 ring-1 ring-rose-500 locked';
+            badgeStyle = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full shrink-0">คำตอบที่คุณเลือก</span>`;
+          } else {
+            cardStyle = 'border-slate-200 bg-slate-50/60 opacity-65 locked';
+          }
+        } else if (isSelected) {
+          cardStyle = 'border-angkor-700 bg-angkor-50/80 ring-1 ring-angkor-700';
+          badgeStyle = 'bg-angkor-800 text-white border-angkor-800';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectOption('${key}')"
+            ${isLocked ? 'disabled' : ''}
+            class="option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ${cardStyle}"
+          >
+            <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${badgeStyle}">
+              ${key}
+            </span>
+            <span class="text-sm sm:text-base text-slate-800 leading-relaxed flex-1">
+              ${renderFormattedText(optionText)}
+            </span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      // Practice Mode Explanation Box
+      const feedbackBox = document.getElementById('practiceFeedbackBox');
+      if (isLocked) {
+        const isCorrect = selectedChoice === q.answer;
+        feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+        if (isCorrect) {
+          feedbackBox.classList.add('bg-emerald-50/90', 'border-emerald-300');
+          document.getElementById('practiceFeedbackHeader').innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">✓</span>
+            <span class="text-emerald-900">ถูกต้อง! คำตอบคือข้อ ${q.answer}</span>
+          `;
+        } else {
+          feedbackBox.classList.add('bg-rose-50/90', 'border-rose-300');
+          document.getElementById('practiceFeedbackHeader').innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs">✕</span>
+            <span class="text-rose-900">ยังไม่ถูกต้อง (คุณเลือกข้อ ${selectedChoice} — เฉลยที่ถูกคือข้อ ${q.answer})</span>
+          `;
+        }
+        document.getElementById('practiceFeedbackText').innerHTML = `
+          <strong class="text-slate-900">คำอธิบายทางวิชาการ:</strong> ${renderFormattedText(q.explanation)}
+        `;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Update Prev/Next Buttons
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (state.currentIndex === total - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+      }
+    }
+
+    function selectOption(choiceKey) {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.mode === 'practice' && state.lockedQuestions[q.id]) {
+        return;
+      }
+
+      state.userAnswers[q.id] = choiceKey;
+      if (state.mode === 'practice') {
+        state.lockedQuestions[q.id] = true;
+      }
+
+      renderCurrentQuestion();
+      renderNavigators();
+      updateProgressIndicators();
+    }
+
+    function navigateQuestion(delta) {
+      const target = state.currentIndex + delta;
+      if (target >= 0 && target < state.activeQuestions.length) {
+        state.currentIndex = target;
+        renderCurrentQuestion();
+        renderNavigators();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToQuestion(index) {
+      state.currentIndex = index;
+      renderCurrentQuestion();
+      renderNavigators();
+      closeNavigatorModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgressIndicators() {
+      const total = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('headerProgressCount').textContent = `${answeredCount}/${total}`;
+      document.getElementById('topProgressBar').style.width = `${pct}%`;
+    }
+
+    // =======================================================================
+    // QUESTION NAVIGATOR (SIDEBAR & MODAL)
+    // =======================================================================
+    function buildNavigatorHtml() {
+      const chaptersPresent = [...new Set(state.activeQuestions.map(q => q.chapter))];
+
+      return chaptersPresent.map(chapNum => {
+        const chapMeta = CHAPTER_CATALOG.find(c => c.chapter === chapNum);
+        const chapTitle = chapMeta ? chapMeta.title : `บทที่ ${chapNum}`;
+
+        const buttonsHtml = state.activeQuestions
+          .map((q, idx) => ({ q, idx }))
+          .filter(item => item.q.chapter === chapNum)
+          .map(({ q, idx }) => {
+            const isCurrent = idx === state.currentIndex;
+            const userAns = state.userAnswers[q.id];
+            const isLocked = state.mode === 'practice' && state.lockedQuestions[q.id];
+
+            let btnClass = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+            if (isLocked) {
+              btnClass = userAns === q.answer
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-rose-600 text-white border-rose-600';
+            } else if (userAns) {
+              btnClass = 'bg-angkor-700 text-white border-angkor-700';
+            }
+
+            if (isCurrent) {
+              btnClass += ' ring-2 ring-gold-500 ring-offset-1 font-extrabold';
+            }
+
+            return `
+              <button
+                type="button"
+                onclick="jumpToQuestion(${idx})"
+                class="h-8 rounded-lg border text-xs font-semibold transition cursor-pointer ${btnClass}"
+                title="ข้อที่ ${q.id}"
+              >
+                ${q.id}
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div>
+            <div class="text-xs font-bold text-slate-500 mb-2">${chapTitle}</div>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${buttonsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNavigators() {
+      const html = buildNavigatorHtml();
+      document.getElementById('sidebarNavigatorGrid').innerHTML = html;
+      document.getElementById('modalNavigatorGrid').innerHTML = html;
+    }
+
+    function openNavigatorModal() {
+      renderNavigators();
+      document.getElementById('navigatorModal').classList.remove('hidden');
+    }
+
+    function closeNavigatorModal() {
+      document.getElementById('navigatorModal').classList.add('hidden');
+    }
+
+    // =======================================================================
+    // SUBMIT & GRADING ENGINE
+    // =======================================================================
+    function requestSubmitExam() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+
+      const msgEl = document.getElementById('confirmSubmitMessage');
+      if (unanswered > 0) {
+        msgEl.innerHTML = `คุณตอบข้อสอบไปแล้ว <strong>${answered} จาก ${total} ข้อ</strong> (ยังเหลืออีก <strong class="text-rose-600">${unanswered} ข้อ</strong> ที่ยังไม่ได้ตอบ)<br><br>ต้องการส่งข้อสอบเพื่อตรวจคะแนนเลยหรือไม่?`;
+      } else {
+        msgEl.innerHTML = `คุณทำข้อสอบครบทั้ง <strong>${total} ข้อ</strong> เรียบร้อยแล้ว ยืนยันการส่งข้อสอบเพื่อดูผลคะแนนและเฉลยละเอียดหรือไม่?`;
+      }
+
+      document.getElementById('confirmSubmitModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmSubmitModal').classList.add('hidden');
+    }
+
+    function confirmAndGradeExam() {
+      closeConfirmModal();
+      stopTimer();
+
+      const total = state.activeQuestions.length;
+      let correctCount = 0;
+
+      state.activeQuestions.forEach(q => {
+        if (state.userAnswers[q.id] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const percentage = total > 0 ? ((correctCount / total) * 100).toFixed(1) : 0;
+
+      // Hide Exam Screen, Show Result Screen
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('headerExamStatus').classList.replace('flex', 'hidden');
+      document.getElementById('topProgressBarContainer').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      // Populate Header Summary
+      document.getElementById('resultStudentName').textContent = state.userGroup
+        ? `${state.userName} (${state.userGroup})`
+        : state.userName;
+
+      const dateStr = new Date().toLocaleDateString('th-TH', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const modeLabel = state.mode === 'practice' ? 'โหมดฝึกฝน' : 'โหมดสอบจริง';
+      document.getElementById('resultMetaInfo').textContent = `รูปแบบ: ${modeLabel} • วันที่ทำข้อสอบ: ${dateStr} น.`;
+
+      document.getElementById('resultTotalScore').textContent = `${correctCount} / ${total}`;
+      document.getElementById('resultPercentage').textContent = `${percentage}%`;
+      document.getElementById('resultTimeSpent').textContent = formatDuration(state.elapsedSeconds);
+
+      // Evaluation Banner
+      const evalBanner = document.getElementById('resultEvaluationBanner');
+      const numPct = parseFloat(percentage);
+      if (numPct >= 80) {
+        evalBanner.className = 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 flex flex-wrap items-center justify-between gap-3';
+        evalBanner.innerHTML = `
+          <div>
+            <span class="font-bold text-base">ระดับผลการประเมิน: ดีเยี่ยม (Excellent)</span>
+            <p class="text-xs sm:text-sm text-emerald-800 mt-0.5">มีความเข้าใจหลักภาษาเขมร อักขรวิธี และการวิเคราะห์ชุดคำในระดับสูงมาก</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">ผ่านเกณฑ์ดีเยี่ยม</span>
+        `;
+      } else if (numPct >= 60) {
+        evalBanner.className = 'p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 flex flex-wrap items-center justify-between gap-3';
+        evalBanner.innerHTML = `
+          <div>
+            <span class="font-bold text-base">ระดับผลการประเมิน: ผ่านเกณฑ์ (Good)</span>
+            <p class="text-xs sm:text-sm text-amber-800 mt-0.5">เข้าใจเนื้อหาหลักได้ดี แนะนำให้ทบทวนข้อยกเว้นทางอักขรวิธีในข้อที่ตอบผิดเพิ่มเติม</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold">ผ่านเกณฑ์</span>
+        `;
+      } else {
+        evalBanner.className = 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 flex flex-wrap items-center justify-between gap-3';
+        evalBanner.innerHTML = `
+          <div>
+            <span class="font-bold text-base">ระดับผลการประเมิน: ควรทบทวนเพิ่มเติม (Needs Review)</span>
+            <p class="text-xs sm:text-sm text-rose-800 mt-0.5">แนะนำให้ศึกษาคำอธิบายเฉลยด้านล่างอย่างละเอียด แล้วกลับมาฝึกทำใหม่อีกครั้ง</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">ควรทบทวน</span>
+        `;
+      }
+
+      // Chapter Score Breakdown
+      const breakdownEl = document.getElementById('chapterScoreBreakdown');
+      breakdownEl.innerHTML = CHAPTER_CATALOG.map(chap => {
+        const chapQuestions = state.activeQuestions.filter(q => q.chapter === chap.chapter);
+        if (chapQuestions.length === 0) {
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 opacity-75">
+              <div class="text-xs font-bold text-slate-500 mb-1">${chap.title}</div>
+              <div class="text-sm font-semibold text-slate-500 mt-2">ไม่ได้เลือกสอบในรอบนี้</div>
+            </div>
+          `;
+        }
+        const chapCorrect = chapQuestions.filter(q => state.userAnswers[q.id] === q.answer).length;
+        const chapPct = Math.round((chapCorrect / chapQuestions.length) * 100);
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="text-xs font-bold text-angkor-800 mb-1">${chap.title}</div>
+            <div class="flex items-baseline justify-between mt-2">
+              <span class="text-xl font-extrabold text-slate-900">${chapCorrect} / ${chapQuestions.length} ข้อ</span>
+              <span class="text-sm font-bold text-angkor-700">${chapPct}%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+              <div class="bg-angkor-700 h-2 rounded-full" style="width: ${chapPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      setReviewFilter('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =======================================================================
+    // REVIEW LIST & FILTERING
+    // =======================================================================
+    function setReviewFilter(filterType) {
+      state.reviewFilter = filterType;
+
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filterType) {
+          btn.className = 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-angkor-800 text-white cursor-pointer';
+        } else {
+          btn.className = 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        }
+      });
+
+      const listContainer = document.getElementById('reviewListContainer');
+      const filteredList = state.activeQuestions.filter(q => {
+        const isCorrect = state.userAnswers[q.id] === q.answer;
+        if (filterType === 'correct') return isCorrect;
+        if (filterType === 'wrong') return !isCorrect;
+        return true;
+      });
+
+      if (filteredList.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-10 text-slate-500 text-sm bg-slate-50 rounded-xl border border-dashed border-slate-300">
+            ไม่พบรายการข้อสอบในหมวดตัวกรองนี้
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = filteredList.map(q => {
+        const userAns = state.userAnswers[q.id];
+        const isCorrect = userAns === q.answer;
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">ตอบถูก (+1 คะแนน)</span>`
+          : userAns
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">ตอบผิด (เลือกข้อ ${userAns})</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">ไม่ได้ตอบ</span>`;
+
+        const optionsHtml = CHOICE_KEYS.map(key => {
+          const isUserChoice = userAns === key;
+          const isAnswer = q.answer === key;
+
+          let rowClass = 'border-slate-200 bg-white text-slate-700';
+          let tag = '';
+          if (isAnswer) {
+            rowClass = 'border-emerald-400 bg-emerald-50/80 text-emerald-950 font-medium';
+            tag = `<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">✓ เฉลยที่ถูก</span>`;
+          } else if (isUserChoice) {
+            rowClass = 'border-rose-400 bg-rose-50/80 text-rose-950';
+            tag = `<span class="ml-auto text-xs font-bold text-rose-700 shrink-0">✕ คำตอบของคุณ</span>`;
+          }
+
+          return `
+            <div class="p-3 rounded-lg border text-sm flex items-start gap-2.5 ${rowClass}">
+              <span class="font-bold shrink-0">${key}.</span>
+              <span class="flex-1 leading-relaxed">${renderFormattedText(q.options[key])}</span>
+              ${tag}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="p-5 rounded-2xl border ${isCorrect ? 'border-slate-200' : 'border-rose-200 bg-rose-50/15'} space-y-4 print-break-inside">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sm text-angkor-900">ข้อที่ ${q.id}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">${q.chapterTitle}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">${q.bloomLevel}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="text-base font-semibold text-slate-900 leading-relaxed">
+              ${renderFormattedText(q.question)}
+            </div>
+
+            <div class="space-y-2">
+              ${optionsHtml}
+            </div>
+
+            <div class="p-4 rounded-xl bg-angkor-50/70 border border-angkor-200 text-sm text-slate-800 leading-relaxed">
+              <strong class="text-angkor-900">คำอธิบายเฉลยทางวิชาการ:</strong> ${renderFormattedText(q.explanation)}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function restartExam() {
+      stopTimer();
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      initStartScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =======================================================================
+    // KEYBOARD SHORTCUTS (1-5 FOR OPTIONS, LEFT/RIGHT ARROWS FOR NAVIGATION)
+    // =======================================================================
+    document.addEventListener('keydown', (e) => {
+      const examVisible = !document.getElementById('examScreen').classList.contains('hidden');
+      if (!examVisible) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (['1', '2', '3', '4', '5'].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        selectOption(CHOICE_KEYS[idx]);
+      } else if (e.key === 'ArrowLeft') {
+        navigateQuestion(-1);
+      } else if (e.key === 'ArrowRight') {
+        navigateQuestion(1);
+      }
+    });
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', initStartScreen);
+  </script>
+</body>
+</html>
